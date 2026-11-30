@@ -6,7 +6,7 @@ import { getPinCategory, ALL_PINS, PIN_TONES, PROFILE } from '../data/portfolio.
 
 const FILE_ICON = {
   py: '◆', md: 'M', pdf: '▤', jsx: '◇', yml: '⚙', yaml: '⚙',
-  sql: '⊞', txt: '≡', c: 'C', ymlx: '⚙',
+  sql: '⊞', txt: '≡', c: 'C', ymlx: '⚙', java: 'J', ipynb: '◉',
 };
 
 function CategoryPill({ category }) {
