@@ -35,19 +35,31 @@ const BEDS = {
 export default function useSound() {
   const ctxRef = useRef(null);
   const bedRef = useRef(null);
+  /* the browser's autoplay policy: an AudioContext may not start until
+     the document has seen a real user gesture. Touching the API before
+     that is not illegal, it just logs a warning every time and stays
+     silent — so we do not touch it. */
+  const gestureRef = useRef(false);
+  /* what the sky is currently asking for, remembered while the context
+     is still locked so the bed can start the moment it is allowed */
+  const bedKindRef = useRef(null);
   const [enabled, setEnabled] = useState(() => {
     if (typeof window === 'undefined') return false;
     try { return localStorage.getItem(KEY) === 'true'; } catch { return false; }
   });
+  const enabledRef = useRef(enabled);
 
   useEffect(() => {
     try { localStorage.setItem(KEY, String(enabled)); } catch { /* private mode */ }
+    enabledRef.current = enabled;
   }, [enabled]);
 
   /* A context can only start from a user gesture, so it is created
-     lazily on the first real interaction rather than on mount. */
+     lazily — and only once the document has actually been touched.
+     Returning null here is not a failure: the cue simply waits. */
   const ensure = useCallback(() => {
-    if (!enabled) return null;
+    if (!enabledRef.current) return null;
+    if (!gestureRef.current) return null;
     if (!ctxRef.current) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
@@ -55,7 +67,7 @@ export default function useSound() {
     }
     if (ctxRef.current.state === 'suspended') ctxRef.current.resume().catch(() => {});
     return ctxRef.current;
-  }, [enabled]);
+  }, []);
 
   const noiseBuffer = useCallback((ctx, seconds = 2) => {
     const len = Math.floor(ctx.sampleRate * seconds);
@@ -175,11 +187,11 @@ export default function useSound() {
     } catch { /* context gone */ }
   }, []);
 
-  const setBed = useCallback((kind) => {
+  /* Build the bed graph on an existing context. Split out from
+     setBed so the first user gesture can start it later. */
+  const startBed = useCallback((ctx, kind) => {
     const cfg = BEDS[kind] || BEDS.clear;
-    if (!enabled || !cfg.gain) { stopBed(); return; }
-    const ctx = ensure();
-    if (!ctx) return;
+    if (!cfg.gain) return;
 
     const current = bedRef.current;
     if (current && current.kind === kind) return;
@@ -225,7 +237,18 @@ export default function useSound() {
     white.start();
 
     bedRef.current = { src: [brown, white], gain, kind };
-  }, [enabled, ensure, noiseBuffer, stopBed]);
+  }, [noiseBuffer, stopBed]);
+
+  const setBed = useCallback((kind) => {
+    /* remember the request even if the context is still locked — the
+       first gesture will start it */
+    bedKindRef.current = kind;
+    const cfg = BEDS[kind] || BEDS.clear;
+    if (!enabledRef.current || !cfg.gain) { stopBed(); return; }
+    const ctx = ensure();
+    if (!ctx) return;
+    startBed(ctx, kind);
+  }, [ensure, startBed, stopBed]);
 
   /* ---- thunder ----
      `distance` 0 = overhead, 1 = far away. The delay and the timbre
@@ -336,12 +359,49 @@ export default function useSound() {
     osc.stop(t0 + 1.6);
   }, [ensure]);
 
-  const toggle = useCallback(() => setEnabled((v) => !v), []);
+  /* ---- the unlock ----
+     The first pointer or key press on the page is the gesture the
+     browser was waiting for. Until it happens, the audio API is
+     untouchable; after it, everything is fair game and the weather
+     bed that has been waiting in the wings starts at once. */
+  const unlock = useCallback(() => {
+    if (gestureRef.current) return;
+    gestureRef.current = true;
+    const ctx = ensure();
+    if (!ctx) return;
+    const kind = bedKindRef.current;
+    if (kind && BEDS[kind]?.gain) startBed(ctx, kind);
+  }, [ensure, startBed]);
+
+  useEffect(() => {
+    const handler = () => unlock();
+    /* capture, so the unlock beats the app's own handlers; passive,
+       because none of this ever prevents anything */
+    const opts = { capture: true, passive: true };
+    const events = ['pointerdown', 'keydown', 'touchstart'];
+    events.forEach((e) => window.addEventListener(e, handler, opts));
+    return () => events.forEach((e) => window.removeEventListener(e, handler, opts));
+  }, [unlock]);
+
+  /* Turning sound on or off is always a user action — a click on the
+     nav toggle, or a command typed into the console — so it is also
+     the moment the context becomes legal to create. */
+  const setEnabledSafe = useCallback((next) => {
+    const v = typeof next === 'function' ? next(enabledRef.current) : !!next;
+    enabledRef.current = v;
+    setEnabled(v);
+    if (!v) { stopBed(); return; }
+    const ctx = ensure();
+    const kind = bedKindRef.current;
+    if (ctx && kind && BEDS[kind]?.gain) startBed(ctx, kind);
+  }, [ensure, startBed, stopBed]);
+
+  const toggle = useCallback(() => setEnabledSafe((v) => !v), [setEnabledSafe]);
 
   useEffect(() => () => {
     try { ctxRef.current?.close(); } catch { /* already closed */ }
     ctxRef.current = null;
   }, []);
 
-  return { enabled, setEnabled, toggle, play, setBed, thunder };
+  return { enabled, setEnabled: setEnabledSafe, toggle, play, setBed, thunder };
 }

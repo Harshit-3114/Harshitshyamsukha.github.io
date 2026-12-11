@@ -18,6 +18,7 @@ import useAmbience, { AMBIENCE_MODES } from './hooks/useAmbience.js';
 import useSound from './hooks/useSound.js';
 import useGitHubStatus from './hooks/useGitHubStatus.js';
 import useTransformer from './hooks/useTransformer.js';
+import { getKonamiRuns, bumpKonamiRuns } from './lib/konami.js';
 import { ALL_PINS, KNOWLEDGE, CORE_PROJECTS, PROCESS_DATA, PROFILE, TABS } from './data/portfolio.js';
 
 const VALID_TABS = ['about', 'all', 'ai', 'fullstack', 'client', 'credentials', 'experience', 'activity', 'process', 'contact', 'void'];
@@ -104,7 +105,7 @@ export default function App() {
   const [konamiTriggered, setKonamiTriggered] = useState(false);
   const [konamiPhase, setKonamiPhase] = useState('');
   const [show404, setShow404] = useState(false);
-  const [konamiCount, setKonamiCount] = useState(null);
+  const [konamiCount, setKonamiCount] = useState(() => getKonamiRuns());
   const [voidBleed, setVoidBleed] = useState(false);
   const [voidSweep, setVoidSweep] = useState(false);
   const [staticPop, setStaticPop] = useState(false);
@@ -290,14 +291,6 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  /* ---------------- konami view counter ---------------- */
-  useEffect(() => {
-    fetch('https://page-views-api.ratneshc.com/api/v1/views?site=harshitshyamsukhas-portfolio.vercel.app&path=/konami')
-      .then((r) => r.json())
-      .then((d) => { if (d.views) setKonamiCount(d.views); })
-      .catch(() => {});
-  }, []);
-
   /* ---------------- void bleed ambience ---------------- */
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -441,8 +434,7 @@ export default function App() {
       if (seq.length === konami.length && seq.every((k, i) => k === konami[i])) {
         setKonamiTriggered(true);
         setKonamiPhase('tilt');
-        fetch('https://page-views-api.ratneshc.com/api/v1/track?site=harshitshyamsukhas-portfolio.vercel.app&path=/konami')
-          .then((r) => r.json()).then((d) => { if (d.views) setKonamiCount(d.views); }).catch(() => {});
+        setKonamiCount(bumpKonamiRuns());
         if (voidThemeActive) {
           setTimeout(() => setKonamiPhase('void-swallow'), 350);
           setTimeout(() => setKonamiPhase('void-revive'), 1200);

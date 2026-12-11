@@ -160,7 +160,9 @@ export default function Nav({
                 <Icon name={soundEnabled ? 'volume' : 'mute'} size={12} />
               </button>
             )}
-            {konamiCount !== null && <span className="konami-counter">🕹 {konamiCount}</span>}
+            {konamiCount !== null && (
+              <span className="konami-counter" title="Konami runs on this device">🕹 {konamiCount}</span>
+            )}
             <button
               className={`egg-header-btn${eggExpanded ? ' expanded' : ''}`}
               onClick={onEggToggle}
