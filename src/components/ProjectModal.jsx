@@ -76,10 +76,18 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
     if (!origin) return;
     const shell = shellRef.current;
     if (!shell) return;
+    /* Measure the shell with NO transform on it. The base rule scales
+       it by 0.97 for its own entrance animation, and a scaled
+       getBoundingClientRect would make the shared-element transform
+       start 3% too large — the card would visibly overshoot the
+       shell it is supposed to become. */
+    shell.style.transform = 'none';
     const r = shell.getBoundingClientRect();
-    if (!r.width) return;
+    if (!r.width) { shell.style.transform = ''; return; }
     const s = origin.width / r.width;
     const start = `translate(${origin.left - r.left}px, ${origin.top - r.top}px) scale(${s})`;
+    /* hand the transform back to React */
+    shell.style.transform = '';
 
     /* applied before the first paint, with transitions off, so the
        shell never appears at full size and then snaps back */
@@ -144,7 +152,15 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
         <Icon name="arrowUpRight" size={18} style={{ transform: 'rotate(-90deg)' }} />
       </button>
 
-      <div className={shellClass} onClick={(e) => e.stopPropagation()} ref={shellRef}>
+      <div
+        className={shellClass}
+        /* the shared-element transform: the shell IS the card, at the
+           card's size and position, until it releases into the
+           dossier */
+        style={flip.transform ? { transform: flip.transform } : undefined}
+        onClick={(e) => e.stopPropagation()}
+        ref={shellRef}
+      >
         <div className="modal-inner">
           <div className="modal-left">
             <div className="modal-top-row">

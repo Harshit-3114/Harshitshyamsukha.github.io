@@ -132,9 +132,7 @@ export default function App() {
     return localStorage.getItem('voidThemeActive') === 'true';
   });
 
-  const hoverTimerRef = useRef(null);
   const staticTimerRef = useRef(null);
-  const hoverOpenedRef = useRef(false);
   const keySeqRef = useRef([]);
   const duckSeqRef = useRef('');
   const idleTimerRef = useRef(null);
@@ -214,7 +212,6 @@ export default function App() {
   }, [transformPreset, transformPrompt]);
 
   const openProjectModal = useCallback((pin, opts = {}) => {
-    if (hoverTimerRef.current) { clearTimeout(hoverTimerRef.current); hoverTimerRef.current = null; }
     /* remember where the card was, so the dossier can open out of it */
     if (opts.origin !== false) {
       const cell = document.querySelector(`[data-pin-id="${pin.id}"] .pin-card`);
@@ -235,35 +232,29 @@ export default function App() {
   }, [playSound]);
 
   const closeProjectModal = useCallback(() => {
-    if (hoverTimerRef.current) { clearTimeout(hoverTimerRef.current); hoverTimerRef.current = null; }
     setShowProjectModal(false);
     setSelectedProject(null);
     setModalOrigin(null);
     document.body.style.overflow = '';
-    hoverOpenedRef.current = false;
     playSound('close');
   }, [playSound]);
 
   /* ---------------- 1:1 pointer tracking with spring release ----------------
      The card is glued to the pointer while it is over it (no easing),
-     and springs back on release carrying the pointer's velocity. */
+     and springs back on release carrying the pointer's velocity.
+
+     Hover does NOT navigate. It expands the card and lets the tilt
+     track the pointer. The dossier opens on a CLICK, like a click —
+     a one-second hover timer used to yank the dossier open while you
+     were on your way to the next card, which made the grid
+     impossible to cross. */
   const tilt = useTilt({ max: 7 });
 
-  const handleCardMouseEnter = useCallback((pin) => {
-    if (showProjectModal) return;
-    hoverTimerRef.current = setTimeout(() => { hoverOpenedRef.current = true; openProjectModal(pin); }, 1000);
-  }, [showProjectModal, openProjectModal]);
-
   const handleCardMouseMove = useCallback((pin, e, el) => {
-    if (!hoverOpenedRef.current && hoverTimerRef.current) {
-      clearTimeout(hoverTimerRef.current);
-      hoverTimerRef.current = setTimeout(() => { hoverOpenedRef.current = true; openProjectModal(pin); }, 1000);
-    }
     tilt.onMove(e, el);
-  }, [openProjectModal, tilt]);
+  }, [tilt]);
 
   const handleCardMouseLeave = useCallback((el) => {
-    if (hoverTimerRef.current) { clearTimeout(hoverTimerRef.current); hoverTimerRef.current = null; }
     tilt.onLeave(el);
   }, [tilt]);
 
@@ -580,6 +571,13 @@ export default function App() {
         label: p.title,
         icon: 'link',
         hint: p.company || p.issuer || p.institution || p.date,
+        /* every word this thing might be known by — the title alone is
+           not enough. "Canit Pulse" is the product, not the title, and
+           the palette has to answer to both. */
+        search: [
+          p.title, p.company, p.product, p.issuer, p.institution,
+          p.category, p.date, p.repo, (p.tags || []).join(' '),
+        ].filter(Boolean).join(' '),
         action: `pin:${p.id}`,
       });
     });
@@ -789,7 +787,6 @@ export default function App() {
               filterTab={filterTab}
               shuffledPins={shuffledPins}
               openProjectModal={openProjectModal}
-              handleCardMouseEnter={handleCardMouseEnter}
               handleCardMouseMove={handleCardMouseMove}
               handleCardMouseLeave={handleCardMouseLeave}
               resetCardTilt={resetCardTilt}

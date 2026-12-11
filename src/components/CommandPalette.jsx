@@ -61,7 +61,17 @@ export default function CommandPalette({ onClose, commands, onRun }) {
   const results = useMemo(() => {
     const base = query.trim()
       ? commands
-        .map((c) => ({ c, s: Math.max(score(query, c.label), score(query, c.group) * 0.4) }))
+        .map((c) => ({
+          c,
+          /* the label always counts for the most, but a command is
+             findable by any word it is known by — the company, the
+             product, the issuer — not just its title */
+          s: Math.max(
+            score(query, c.label),
+            score(query, c.group) * 0.4,
+            score(query, c.search || c.hint || '') * 0.75,
+          ),
+        }))
         .filter((r) => r.s > 0)
         .sort((a, b) => b.s - a.s)
         .slice(0, 40)

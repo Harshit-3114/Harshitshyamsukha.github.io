@@ -151,6 +151,15 @@ svg {
   initial-value: 0px;
 }
 
+/* The hover expansion. Registered so it can be spring-animated: an
+   unregistered custom property is an untyped token and cannot be
+   transitioned, so the card would snap open instead of growing. */
+@property --pin-scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
 /* ------------------------------------------------------------
    FILM GRAIN — fixed, pointer-events-none, systemic layer only
    ------------------------------------------------------------ */

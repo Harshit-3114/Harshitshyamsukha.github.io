@@ -577,17 +577,21 @@
 }
 
 .pin-wrap {
+  position: relative;
+  z-index: 1;
   height: 100%;
   min-width: 0;
   transform:
     perspective(var(--tilt-perspective, 1000px))
     rotateX(var(--tilt-x, 0deg))
     rotateY(var(--tilt-y, 0deg))
-    translate3d(var(--tilt-lift, 0px), var(--tilt-lift, 0px), 0);
-  /* No transition: the JS spring integrator owns this transform, so
-     the release can carry the pointer's velocity and be re-targeted
-     mid-flight. A CSS transition here would fight it. */
-  transition: none;
+    translate3d(var(--tilt-lift, 0px), var(--tilt-lift, 0px), 0)
+    scale(var(--pin-scale, 1));
+  /* No transition on the transform: the JS spring integrator owns the
+     tilt, so the release can carry the pointer's velocity and be
+     re-targeted mid-flight. A CSS transition here would fight it.
+     The scale is a separate property and springs on its own. */
+  transition: --pin-scale 420ms var(--spring-ui);
   will-change: transform;
 }
 
@@ -1875,7 +1879,8 @@
   }
 
   .about-card:hover {
-    transform: translate(-3px, -3px);
+    /* the About cards expand the same way the work cards do */
+    transform: translate(-3px, -3px) scale(1.02);
     box-shadow: 6px 6px 0 0 var(--tone, var(--c-magenta));
   }
 
@@ -1898,10 +1903,19 @@
     border-color: var(--c-brass);
   }
 
+  /* HOVER — the card expands.
+     The tilt and the lift come from the JS-driven transform on
+     .pin-wrap; the expansion is a registered custom property, so it
+     springs open rather than snapping. The shadow lives on .pin-card,
+     not .pin-wrap — aiming the hover shadow at .pin-wrap changed
+     nothing at all, which is why the cards felt inert under the
+     pointer. */
   .pin-wrap:hover {
-    /* the lift and the tilt both come from the JS-driven transform,
-       so hover only changes the shadow — no competing transform */
-    box-shadow: 7px 7px 0 0 var(--tone, var(--c-magenta));
+    --pin-scale: 1.03;
+    z-index: 4;
+  }
+  .pin-card:hover {
+    box-shadow: 8px 8px 0 0 var(--c-ink);
   }
 
   .pin-card:hover .pin-icon {

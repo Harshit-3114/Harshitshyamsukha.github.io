@@ -2,7 +2,7 @@ import React from 'react';
 import Icon from './Icon.jsx';
 import { PIN_ICONS, PIN_TONES, getPinCategory } from '../data/portfolio.js';
 
-export default function ProjectCard({ pin, index, onOpen, onMouseEnter, onMouseMove, onMouseLeave, onResetTilt, onGearClick, gearSpun }) {
+export default function ProjectCard({ pin, index, onOpen, onMouseMove, onMouseLeave, onResetTilt, onGearClick, gearSpun }) {
   const tone = PIN_TONES[pin.category] || 'brass';
   const icon = PIN_ICONS[pin.category] || 'default';
   const isGear = pin.category === 'ai';
@@ -17,7 +17,6 @@ export default function ProjectCard({ pin, index, onOpen, onMouseEnter, onMouseM
     <div
       className="pin-cell"
       data-pin-id={pin.id}
-      onPointerEnter={() => onMouseEnter(pin)}
       onPointerMove={(e) => onMouseMove(pin, e, e.currentTarget)}
       onPointerLeave={(e) => { onMouseLeave(); onResetTilt(e.currentTarget); }}
     >

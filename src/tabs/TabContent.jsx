@@ -56,7 +56,7 @@ const GRID_NOTE = {
 
 export default function TabContent({
   filterTab, shuffledPins, openProjectModal,
-  handleCardMouseEnter, handleCardMouseMove, handleCardMouseLeave, resetCardTilt,
+  handleCardMouseMove, handleCardMouseLeave, resetCardTilt,
   onNavigate, onGitHubClick, onGearClick, gearSpun,
   CORE_PROJECTS: CP, PROCESS_DATA: PD, selectedProcessProject, setSelectedProcessProject,
   contactTab, setContactTab,
@@ -107,7 +107,6 @@ export default function TabContent({
                 pin={pin}
                 index={i}
                 onOpen={openProjectModal}
-                onMouseEnter={handleCardMouseEnter}
                 onMouseMove={handleCardMouseMove}
                 onMouseLeave={handleCardMouseLeave}
                 onResetTilt={resetCardTilt}

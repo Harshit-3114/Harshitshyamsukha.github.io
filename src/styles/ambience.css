@@ -747,14 +747,25 @@
    SHARED-ELEMENT MODAL — the card opens into the dossier
    ------------------------------------------------------------ */
 .modal-shell.is-flip {
+  /* The shared-element path owns the shell's transform and opacity
+     outright. The base rule parks it at opacity 0 and lets the
+     modalIn animation fade it up — but that animation is disabled
+     here (it would fight the transform), so without this the shell
+     stays at zero opacity and the dossier opens as a blank screen. */
   animation: none !important;
+  opacity: 1;
   transform-origin: top left;
   transition:
     transform var(--spring-sheet-dur) var(--spring-sheet),
     opacity var(--dur-2) var(--ease-out);
   will-change: transform;
 }
-.modal-shell.is-flip.no-anim { transition: none; }
+/* the first frame: the shell is the card, so it is the card's size,
+   at the card's position, and not yet visible */
+.modal-shell.is-flip.no-anim {
+  transition: none;
+  opacity: 0;
+}
 .modal-shell.is-flip .modal-inner {
   opacity: 0;
   animation: flipContentIn var(--dur-3) var(--ease-out) 110ms forwards;
