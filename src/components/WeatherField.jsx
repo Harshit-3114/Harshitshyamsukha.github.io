@@ -193,7 +193,7 @@ export default function WeatherField({ kind = 'clear', onLightning }) {
 
     let w = 0;
     let h = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     let parts = [];
     let splashes = [];
     let raf = 0;
@@ -213,7 +213,7 @@ export default function WeatherField({ kind = 'clear', onLightning }) {
     const resize = () => {
       w = window.innerWidth;
       h = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       canvas.style.width = `${w}px`;
@@ -258,6 +258,9 @@ export default function WeatherField({ kind = 'clear', onLightning }) {
 
     const frame = (t) => {
       if (!running) return;
+      /* cap drawn frames at ~30fps: rain and motes read the same
+         at half rate, and the main thread gets its budget back */
+      if (t - last < 33) { raf = requestAnimationFrame(frame); return; }
       const dt = Math.min((t - last) / 16.67, 3);
       last = t;
       frameCount++;
