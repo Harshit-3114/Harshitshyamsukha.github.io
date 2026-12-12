@@ -190,9 +190,29 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+  /* movement off; comprehension fades stay — short and opacity-only */
+  .cp-overlay,
+  .cp-panel,
+  .tf-panel,
+  .console-body,
+  .modal-shell,
+  .modal-inner,
+  .tab-content-wrap,
+  .chat-toggle-wrap,
+  .back-to-top,
+  .nav-overlay,
+  .overlay-link,
+  .overlay-foot,
+  .reveal,
+  .wr-word,
+  .chat-msg,
+  .rt-line,
+  #chat-bubble {
+    transition-property: opacity !important;
+    transition-duration: 160ms !important;
+    transition-delay: 0ms !important;
   }
   .reveal {
     opacity: 1;
@@ -207,6 +227,9 @@
   /* the card must not chase the pointer for someone who asked for
      less motion — it still lifts, it just does not tilt */
   .pin-card {
+    transform: none !important;
+  }
+  .pin-wrap {
     transform: none !important;
   }
   .pin-card.is-releasing {

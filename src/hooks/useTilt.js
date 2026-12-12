@@ -30,6 +30,10 @@ const DAMP = 24;       // rad/s
 export function useTilt({ max = 7 } = {}) {
   const stateRef = useRef(new Map()); // el -> state
 
+  const prefersReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
   const ensure = useCallback((el) => {
     let s = stateRef.current.get(el);
     if (!s) {
@@ -89,7 +93,9 @@ export function useTilt({ max = 7 } = {}) {
     s.lastY = e.clientY;
     s.lastT = now;
 
-    write(el, rx, ry, -3);
+    if (!prefersReducedMotion()) {
+      write(el, rx, ry, -3);
+    }
 
     /* The glass catches the light where the pointer is. These are
        unregistered custom properties on purpose: they inherit into
@@ -104,6 +110,14 @@ export function useTilt({ max = 7 } = {}) {
     if (!el) return;
     const s = ensure(el);
     if (s.raf) cancelAnimationFrame(s.raf);
+
+    if (prefersReducedMotion()) {
+      write(el, 0, 0, 0);
+      s.rx = 0; s.ry = 0; s.lift = 0; s.vx = 0; s.vy = 0;
+      s.animating = false; s.raf = 0;
+      el.classList.remove('is-releasing');
+      return;
+    }
 
     // the pointer's screen velocity maps to the card's angular
     // velocity: the card is ~100px wide, so a px/s of screen travel
