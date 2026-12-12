@@ -261,10 +261,10 @@
   padding: var(--sp-5);
   border-radius: var(--r-core);
   transition:
-    transform 480ms var(--spring-ui),
-    box-shadow 480ms var(--spring-ui),
+    transform 200ms var(--ease-out),
+    box-shadow 240ms var(--ease-out),
     border-color 240ms var(--ease-out),
-    background 380ms var(--ease-out);
+    background 240ms var(--ease-out);
 }
 .about-panel-dark {
   background: var(--glass-dark-surface);
@@ -280,8 +280,8 @@
   border-radius: var(--r-core);
   overflow: hidden;
   transition:
-    transform 440ms var(--spring-ui),
-    box-shadow 440ms var(--spring-ui),
+    transform 200ms var(--ease-out),
+    box-shadow 240ms var(--ease-out),
     border-color 220ms var(--ease-out);
 }
 .about-card::before {
@@ -316,9 +316,10 @@
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.14) 46%, rgba(255, 255, 255, 0.36));
   box-shadow: var(--glass-shadow), var(--glass-specular);
   transition:
-    box-shadow 440ms var(--spring-ui),
+    transform 160ms var(--ease-out),
+    box-shadow 240ms var(--ease-out),
     border-color 240ms var(--ease-out),
-    background 380ms var(--ease-out);
+    background 240ms var(--ease-out);
 }
 .void-theme .pin-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.035) 48%, rgba(255, 255, 255, 0.10));
@@ -613,7 +614,7 @@ select:focus-visible {
   backdrop-filter: blur(0px) saturate(100%);
   -webkit-backdrop-filter: blur(0px) saturate(100%);
   opacity: 0;
-  transition: opacity 260ms var(--ease-out), backdrop-filter 360ms var(--ease-out);
+  transition: opacity 160ms var(--ease-out);
 }
 .cp-panel {
   max-width: 680px;
@@ -624,9 +625,9 @@ select:focus-visible {
   backdrop-filter: blur(28px) saturate(175%);
   -webkit-backdrop-filter: blur(28px) saturate(175%);
   opacity: 0;
-  transform: translateY(-18px) scale(0.96);
+  transform: translateY(-8px) scale(0.97);
   transform-origin: top center;
-  transition: transform 440ms var(--spring-sheet), opacity 220ms var(--ease-out);
+  transition: transform 200ms var(--ease-out), opacity 140ms var(--ease-out);
 }
 .void-theme .cp-panel { background: linear-gradient(145deg, rgba(32, 32, 38, 0.94), rgba(16, 16, 21, 0.89)); }
 .cp-overlay.is-visible { opacity: 1; backdrop-filter: blur(18px) saturate(130%); -webkit-backdrop-filter: blur(18px) saturate(130%); }
@@ -747,7 +748,7 @@ select:focus-visible {
   box-shadow: 0 22px 54px -24px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
-  animation: liquidFadeUp 420ms var(--spring-ui) both;
+  animation: liquidFadeUp 300ms var(--spring-ui) both;
 }
 
 /* loading, empty, success and error are states too */
@@ -774,7 +775,7 @@ select:focus-visible {
   background: color-mix(in srgb, var(--c-coral) 9%, rgba(255, 255, 255, 0.30));
   animation: liquidShake 360ms var(--ease-out) both;
 }
-.form-success { animation: liquidFadeUp 480ms var(--spring-ui) both; }
+.form-success { animation: liquidFadeUp 300ms var(--spring-ui) both; }
 @keyframes glassShimmer { to { transform: translateX(100%); } }
 @keyframes liquidShake {
   0%, 100% { transform: translateX(0); }
@@ -785,16 +786,16 @@ select:focus-visible {
 /* ------------------------------------------------------------
    PAGE AND SURFACE TRANSITIONS
    ------------------------------------------------------------ */
-.tab-content-wrap { animation: liquidTabIn 560ms var(--spring-ui) both; }
+.tab-content-wrap { animation: liquidTabIn 240ms var(--ease-out) both; }
 @keyframes liquidTabIn {
-  from { opacity: 0; transform: translateY(16px) scale(0.992); filter: blur(5px); }
-  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes liquidFadeUp {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.process-content { animation: liquidFadeUp 420ms var(--ease-out) both; }
+.process-content { animation: liquidFadeUp 300ms var(--ease-out) both; }
 .about-card,
 .pin-card,
 .about-panel,
@@ -819,6 +820,10 @@ select:focus-visible {
   .pin-card:hover {
     border-color: rgba(255, 255, 255, 0.88);
     box-shadow: var(--glass-shadow-lift), var(--glass-specular);
+    transition:
+      box-shadow 440ms var(--spring-ui),
+      border-color 240ms var(--ease-out),
+      background 380ms var(--ease-out);
   }
   .pin-card:hover .pin-card-inner::after,
   .about-card:hover::after { opacity: 1; }
@@ -830,10 +835,19 @@ select:focus-visible {
   .pin-card:active { transform: scale(0.985); }
   .about-card:hover {
     box-shadow: var(--glass-shadow-lift), var(--glass-specular);
+    transition:
+      transform 440ms var(--spring-ui),
+      box-shadow 440ms var(--spring-ui),
+      border-color 220ms var(--ease-out);
   }
   .about-panel:hover {
     transform: translateY(-3px);
     box-shadow: var(--glass-shadow-lift), var(--glass-specular);
+    transition:
+      transform 480ms var(--spring-ui),
+      box-shadow 480ms var(--spring-ui),
+      border-color 240ms var(--ease-out),
+      background 380ms var(--ease-out);
   }
   .btn:hover,
   .contact-btn:hover {

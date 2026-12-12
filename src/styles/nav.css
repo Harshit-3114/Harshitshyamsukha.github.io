@@ -98,8 +98,8 @@
   opacity: 0;
   transform: scale(0.85);
   transition:
-    opacity var(--dur-2) var(--ease-out),
-    transform var(--dur-2) var(--ease-snap);
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-snap);
   pointer-events: none;
 }
 .tab-btn.active {
@@ -238,7 +238,7 @@
 }
 /* the exit retraces the entry path, in reverse */
 .nav-overlay.is-closing {
-  animation: overlayOut var(--dur-2) var(--ease-soft) both;
+  animation: overlayOut var(--dur-2) var(--ease-out) both;
 }
 .void-theme .nav-overlay {
   background: var(--c-canvas);
@@ -272,28 +272,37 @@
   opacity: 0;
   transform: translateY(48px);
   clip-path: inset(0 0 100% 0);
+  pointer-events: none;
   transition:
-    opacity var(--dur-3) var(--ease-out),
-    transform var(--spring-ui-dur) var(--spring-ui),
-    clip-path var(--dur-3) var(--ease-out),
-    color var(--dur-1) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 60ms);
+    opacity 380ms var(--ease-out),
+    transform 380ms var(--ease-out),
+    clip-path 380ms var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    pointer-events 0s linear calc(var(--i, 0) * 35ms + 380ms);
+  transition-delay:
+    calc(var(--i, 0) * 35ms),
+    calc(var(--i, 0) * 35ms),
+    calc(var(--i, 0) * 35ms),
+    0ms,
+    0ms;
 }
 .overlay-link.in {
+  pointer-events: auto;
   opacity: 1;
   transform: translateY(0);
   clip-path: inset(0 0 -20% 0);
 }
 /* on exit the links leave the way they came in */
 .nav-overlay.is-closing .overlay-link {
+  pointer-events: none;
   opacity: 0;
   transform: translateY(26px);
   clip-path: inset(0 0 100% 0);
   transition:
-    opacity var(--dur-2) var(--ease-soft),
-    transform var(--dur-2) var(--ease-soft),
-    clip-path var(--dur-2) var(--ease-soft);
-  transition-delay: calc(var(--i, 0) * 22ms);
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    clip-path 240ms var(--ease-out);
+  transition-delay: calc((10 - var(--i, 0)) * 16ms);
 }
 .overlay-link .ol-idx {
   font-family: var(--font-mono);
@@ -320,9 +329,9 @@
   opacity: 0;
   transform: translateY(24px);
   transition:
-    opacity var(--dur-3) var(--ease-out),
-    transform var(--dur-3) var(--ease-snap);
-  transition-delay: 520ms;
+    opacity 380ms var(--ease-out),
+    transform 380ms var(--ease-snap);
+  transition-delay: 260ms;
 }
 .overlay-foot.in {
   opacity: 1;

@@ -119,10 +119,10 @@
   transform: translateY(24px);
   filter: blur(6px);
   transition:
-    opacity var(--dur-4) var(--ease-out),
-    transform var(--dur-4) var(--ease-out),
-    filter var(--dur-4) var(--ease-out);
-  transition-delay: calc(var(--card-index, 0) * 70ms);
+    opacity 560ms var(--spring-ui),
+    transform 560ms var(--spring-ui),
+    filter 560ms var(--spring-ui);
+  transition-delay: calc(var(--card-index, 0) * 45ms);
   will-change: transform, opacity;
 }
 .reveal.is-visible {
@@ -160,21 +160,6 @@
 .kt-char {
   display: inline-block;
   animation: floatSoft 3.4s var(--ease-soft) infinite;
-}
-
-/* tab content crossfade */
-.tab-content-wrap {
-  animation: tabFade var(--dur-3) var(--ease-out);
-}
-@keyframes tabFade {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* ------------------------------------------------------------

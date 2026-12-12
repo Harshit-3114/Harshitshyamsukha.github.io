@@ -771,7 +771,7 @@
   animation: flipContentIn var(--dur-3) var(--ease-out) 110ms forwards;
 }
 .modal-shell.is-flip.is-closing {
-  transition: transform 420ms var(--ease-soft);
+  transition: transform 420ms var(--ease-out);
 }
 .modal-shell.is-flip.is-closing .modal-inner {
   animation: fadeOut 150ms var(--ease-soft) forwards;
