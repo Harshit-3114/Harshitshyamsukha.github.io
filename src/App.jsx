@@ -4,6 +4,7 @@ import Nav from './components/Nav.jsx';
 import Icon from './components/Icon.jsx';
 import ProjectModal from './components/ProjectModal.jsx';
 import TabContent from './tabs/TabContent.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
 import StatusBar from './components/StatusBar.jsx';
 import WeatherField from './components/WeatherField.jsx';
@@ -833,6 +834,7 @@ export default function App() {
 
         <main className="main">
           <div className="tab-content-wrap" key={filterTab}>
+            <ErrorBoundary onNavigate={navigate}>
             <TabContent
               filterTab={filterTab}
               shuffledPins={shuffledPins}
@@ -885,6 +887,7 @@ export default function App() {
               ghStatus={ghStatus}
               ambience={ambience}
             />
+            </ErrorBoundary>
           </div>
 
           <footer className="footer" onClick={() => { setFooterClicks((c) => { const n = c + 1; if (n >= 5) { setFooterFunny(true); markEgg('footer'); } return n; }); }}>
