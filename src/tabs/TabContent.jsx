@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import useWorkMotion from '../hooks/useWorkMotion.js';
 import Icon from '../components/Icon.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import Constellation from '../components/Constellation.jsx';
@@ -72,6 +73,8 @@ export default function TabContent({
 }) {
   const projects = CP || CORE_PROJECTS;
   const process = PD || PROCESS_DATA;
+  const bentoRef = useRef(null);
+  useWorkMotion(bentoRef, [filterTab, shuffledPins.length]);
 
   return (
     <>
@@ -87,7 +90,11 @@ export default function TabContent({
           <header className="grid-head reveal">
             <div>
               <h1 className={`section-title tone-${GRID_TONE[filterTab] || 'brass'}`} style={{ marginBottom: 0 }}>
-                {GRID_TITLE[filterTab] || 'All work'}
+                {filterTab === 'all' ? (
+                  <>Everything <span className="inline-title-img" aria-hidden="true" /> I have built.</>
+                ) : (
+                  GRID_TITLE[filterTab] || 'All work'
+                )}
               </h1>
             </div>
             <p className="grid-head-note">
@@ -100,7 +107,7 @@ export default function TabContent({
               <CommitLog />
             </>
           )}
-          <div className={`bento${filterTab === 'void' ? ' void-mode' : ''}`}>
+          <div ref={bentoRef} className={`bento${filterTab === 'void' ? ' void-mode' : ''}`}>
             {shuffledPins.map((pin, i) => (
               <ProjectCard
                 key={pin.id}
