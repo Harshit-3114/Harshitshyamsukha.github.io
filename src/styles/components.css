@@ -901,12 +901,17 @@
   box-shadow: var(--sh-1);
 }
 .contact-wrap {
-  max-width: 560px;
+  width: 100%;
 }
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-5);
+  gap: var(--sp-4);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
 }
 .form-field {
   display: flex;
@@ -1760,6 +1765,7 @@
   }
   .about-card.is-projects { grid-row: auto; }
   .about-card.is-interests { grid-column: auto; }
+  .form-row { grid-template-columns: 1fr; }
   .pin-media { height: 84px; }
 }
 

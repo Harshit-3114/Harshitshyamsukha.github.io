@@ -215,13 +215,15 @@ export default function TabContent({
                   <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
                     <input type="text" name="bot-field" tabIndex="-1" autoComplete="off" />
                   </div>
-                  <div className="form-field">
-                    <label htmlFor="form-name">Name *</label>
-                    <input id="form-name" type="text" placeholder="Your name" autoComplete="name" enterKeyHint="next" value={formName} onChange={e => setFormName(e.target.value)} required />
-                  </div>
-                  <div className="form-field">
-                    <label htmlFor="form-email">Email *</label>
-                    <input id="form-email" type="email" placeholder="your@email.com" autoComplete="email" enterKeyHint="next" inputMode="email" autoCapitalize="none" autoCorrect="off" value={formEmail} onChange={e => setFormEmail(e.target.value)} required />
+                  <div className="form-row">
+                    <div className="form-field">
+                      <label htmlFor="form-name">Name *</label>
+                      <input id="form-name" type="text" placeholder="Your name" autoComplete="name" enterKeyHint="next" value={formName} onChange={e => setFormName(e.target.value)} required />
+                    </div>
+                    <div className="form-field">
+                      <label htmlFor="form-email">Email *</label>
+                      <input id="form-email" type="email" placeholder="your@email.com" autoComplete="email" enterKeyHint="next" inputMode="email" autoCapitalize="none" autoCorrect="off" value={formEmail} onChange={e => setFormEmail(e.target.value)} required />
+                    </div>
                   </div>
                   <div className="form-field">
                     <label htmlFor="form-subject">Subject</label>
@@ -257,13 +259,15 @@ export default function TabContent({
                   <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
                     <input type="text" name="bot-field" tabIndex="-1" autoComplete="off" />
                   </div>
-                  <div className="form-field">
-                    <label htmlFor="cr-name">Name *</label>
-                    <input id="cr-name" type="text" placeholder="Your name" autoComplete="name" enterKeyHint="next" value={crName} onChange={e => setCrName(e.target.value)} required />
-                  </div>
-                  <div className="form-field">
-                    <label htmlFor="cr-email">Email *</label>
-                    <input id="cr-email" type="email" placeholder="your@email.com" autoComplete="email" enterKeyHint="next" inputMode="email" autoCapitalize="none" autoCorrect="off" value={crEmail} onChange={e => setCrEmail(e.target.value)} required />
+                  <div className="form-row">
+                    <div className="form-field">
+                      <label htmlFor="cr-name">Name *</label>
+                      <input id="cr-name" type="text" placeholder="Your name" autoComplete="name" enterKeyHint="next" value={crName} onChange={e => setCrName(e.target.value)} required />
+                    </div>
+                    <div className="form-field">
+                      <label htmlFor="cr-email">Email *</label>
+                      <input id="cr-email" type="email" placeholder="your@email.com" autoComplete="email" enterKeyHint="next" inputMode="email" autoCapitalize="none" autoCorrect="off" value={crEmail} onChange={e => setCrEmail(e.target.value)} required />
+                    </div>
                   </div>
                   <div className="form-field">
                     <label htmlFor="cr-repo">GitHub Repo URL *</label>

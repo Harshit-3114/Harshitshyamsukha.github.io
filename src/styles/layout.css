@@ -309,6 +309,12 @@
   margin-top: var(--sp-32);
   padding-top: var(--sp-8);
 }
+/* contact reads as one centered column: title, lede, tabs and form
+   share the same measure instead of hugging the container's left edge */
+.contact-section {
+  max-width: 760px;
+  margin-inline: auto;
+}
 
 .section-pad {
   padding-block: var(--sp-24);
