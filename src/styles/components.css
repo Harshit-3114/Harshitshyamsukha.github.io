@@ -1895,12 +1895,12 @@
   .about-card:hover .about-card-icon {
     transform: rotate(-6deg) scale(1.06);
     background: var(--c-ink);
-    color: var(--tone-ink, #fff);
+    color: var(--tone-on, #fff);
   }
 
   .about-card-tag:hover {
     background: var(--tone, var(--c-magenta));
-    color: var(--tone-ink, #fff);
+    color: var(--tone-on, #fff);
     border-color: var(--tone, var(--c-magenta));
     transform: translateY(-1px);
   }
