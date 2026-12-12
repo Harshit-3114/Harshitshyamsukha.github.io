@@ -118,10 +118,12 @@ export default function Console({
 
   const flat = useMemo(() => log.map((l) => l.text).join('\n'), [log]);
 
-  /* commit one character at a time */
+  /* commit characters over time, stepping up for long output so a
+     full help listing lands in about two seconds instead of nine */
   useEffect(() => {
     if (typed >= flat.length) return;
-    const id = setTimeout(() => setTyped((t) => t + 1), 7);
+    const step = Math.max(1, Math.floor(flat.length / 300));
+    const id = setTimeout(() => setTyped((t) => t + step), 7);
     return () => clearTimeout(id);
   }, [typed, flat.length]);
 
