@@ -6,6 +6,11 @@ export default function ProjectCard({ pin, index, onOpen, onMouseMove, onMouseLe
   const tone = PIN_TONES[pin.category] || 'brass';
   const icon = PIN_ICONS[pin.category] || 'default';
   const isGear = pin.category === 'ai';
+  /* deterministic per-project cover angle/stop from the id hash, so
+     every project gets a distinct but family-consistent gradient */
+  const covHash = [...pin.id].reduce((a, ch) => ((a * 31) + ch.charCodeAt(0)) >>> 0, 7);
+  const covAngle = 115 + (covHash % 130);
+  const covPos = 38 + (covHash % 28);
 
   return (
     /* The handlers live on .pin-cell, which NEVER transforms. If they
@@ -27,7 +32,7 @@ export default function ProjectCard({ pin, index, onOpen, onMouseMove, onMouseLe
           onClick={() => onOpen(pin)}
         >
           <div className="pin-card-inner">
-            <div className={`pin-media tone-${tone}`} aria-hidden="true"><img src={`/covers/${pin.id}.jpg`} alt="" loading="lazy" /></div>
+            <div className={`pin-media tone-${tone}`} aria-hidden="true" style={{ '--cov-angle': `${covAngle}deg`, '--cov-pos': `${covPos}%` }} />
             <div className={`pin-icon tone-${tone}`}>
               <Icon
                 name={icon}

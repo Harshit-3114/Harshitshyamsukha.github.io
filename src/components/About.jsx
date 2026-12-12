@@ -242,7 +242,7 @@ export function AboutCards({ onNavigate, onGitHubClick }) {
       {ABOUT_CARDS.map((c) => (
         <article
           key={c.title}
-          className={`about-card tone-${c.tone}`}
+          className={`about-card tone-${c.tone}${c.title === 'Projects' ? ' is-projects' : ''}${c.title === 'Interests' ? ' is-interests' : ''}`}
           onClick={() => onNavigate(c.onClick)}
           role="button"
           tabIndex={0}
