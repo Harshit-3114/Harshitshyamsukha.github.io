@@ -788,7 +788,16 @@
   border-color: var(--c-ink);
 }
 .process-content {
-  max-width: 780px;
+  width: 100%;
+}
+.process-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--sp-10);
+  align-items: start;
+}
+@media (max-width: 1024px) {
+  .process-cols { grid-template-columns: 1fr; }
 }
 .process-title {
   font-family: var(--font-display);
