@@ -1,5 +1,5 @@
 /* ============================================================
-   ICONS — ultra-light precise line set (1.15 stroke)
+   ICONS: ultra-light precise line set (1.15 stroke)
    Deliberately not Lucide/FontAwesome/Material weights.
    ============================================================ */
 

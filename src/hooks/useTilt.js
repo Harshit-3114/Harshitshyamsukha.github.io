@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef } from 'react';
  * 1:1 pointer tracking with a velocity-carrying spring release.
  *
  * Apple: "The detail that most separates 'fluid' from 'fine'" is the
- * velocity handoff — when a gesture ends, the animation must continue
+ * velocity handoff, when a gesture ends, the animation must continue
  * at the pointer's exact velocity, so there is no visible seam
  * between dragging and animating.
  *
@@ -12,7 +12,7 @@ import { useCallback, useEffect, useRef } from 'react';
  * the pointer had. So the release is integrated in JS:
  *
  *   - while the pointer is over the card, the transform is written
- *     directly with NO easing — the card is glued to the pointer
+ *     directly with NO easing, the card is glued to the pointer
  *   - on release, a damped spring runs from the live value, seeded
  *     with the pointer's release velocity
  *   - re-entering mid-spring cancels it and hands control back to
@@ -23,7 +23,7 @@ import { useCallback, useEffect, useRef } from 'react';
  * which is handled by scaling the seeded velocity.
  */
 
-const MAX_V = 1400;   // deg/s — clamp so a wild flick can't launch the card
+const MAX_V = 1400;   // deg/s, clamp so a wild flick can't launch the card
 const STIFF = 190;     // rad/s^2
 const DAMP = 24;       // rad/s
 
@@ -51,7 +51,7 @@ export function useTilt({ max = 7 } = {}) {
 
   const write = useCallback((el, rx, ry, lift) => {
     // the transform lives on the .pin-wrap CHILD of the tracked
-    // element, so the axes must be written there — writing them to
+    // element, so the axes must be written there, writing them to
     // the tracked parent would leave the transform untouched
     if (!el.__tiltTarget) el.__tiltTarget = el.querySelector('.pin-wrap') || el;
     const t = el.__tiltTarget;

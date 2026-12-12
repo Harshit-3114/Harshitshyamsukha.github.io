@@ -45,12 +45,12 @@ const GRID_TITLE = {
 
 const GRID_NOTE = {
   all: 'Thirty-one public repositories, one internship, and a research pipeline in progress.',
-  ai: 'Forecasting, agents, RAG and fine-tuning — the models I have actually put in front of users.',
+  ai: 'Forecasting, agents, RAG and fine-tuning: the models I have actually put in front of users.',
   fullstack: 'FastAPI, React and the unglamorous parts in between: auth, queues, migrations, deploys.',
   client: 'Paid work for real businesses, including a multi-tenant SaaS and an industrial manufacturer.',
   credentials: 'Red Hat twice over, plus the fundamentals that make the rest possible.',
   experience: 'Production incidents fixed, features shipped, and code that outlived the sprint.',
-  activity: 'Pulled live from the GitHub API — commits, PRs and issues, as they happen.',
+  activity: 'Pulled live from the GitHub API: commits, PRs and issues, as they happen.',
   void: 'The full index, in no particular order.',
 };
 
@@ -124,7 +124,7 @@ export default function TabContent({
             How the work actually went.
           </h1>
           <p className="lede reveal" style={{ marginBottom: 'var(--sp-8)' }}>
-            Not the pitch — the decisions, the dead ends, and the bugs that cost a weekend.
+            Not the pitch, the decisions, the dead ends, and the bugs that cost a weekend.
           </p>
           <div className="process-nav reveal">
             {projects.map((p) => (
@@ -192,7 +192,7 @@ export default function TabContent({
         <section id="contact" className="contact-section">
           <h1 className="section-title reveal tone-clay"><Typewriter text="Let's build something." /></h1>
           <p className="lede reveal" style={{ marginBottom: 'var(--sp-8)' }}>
-            Open to SDE internships and full-time roles from 2027. The fastest way to reach me is email —
+            Open to SDE internships and full-time roles from 2027. The fastest way to reach me is email.
             I read everything, and I reply.
           </p>
           <div className="contact-tabs reveal">

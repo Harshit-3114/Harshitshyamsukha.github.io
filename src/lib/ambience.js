@@ -1,5 +1,5 @@
 /**
- * AMBIENCE — the site reads its surroundings and dresses accordingly.
+ * AMBIENCE: the site reads its surroundings and dresses accordingly.
  *
  * A portfolio is a room. A room has light, temperature, and weather.
  * So does this one:
@@ -9,7 +9,7 @@
  *   WEATHER      -> the air: a clear hard day, a flat overcast
  *                  noon, a warm dusk, a cold rain.
  *
- * The chromatic identity of the site never changes — the discipline
+ * The chromatic identity of the site never changes, the discipline
  * colours are the site's voice and belong to the author, not to the
  * forecast. What the ambience controls is the LIGHT: the paper's
  * temperature, the shadow's colour and hardness, the sky field, and
@@ -74,7 +74,7 @@ export function timeBand(hour) {
  *
  * `paper`   ground colour of the page
  * `field`   the three sky colours that bleed in behind the content
- * `shade`   shadow tint — shadows are never pure black, they take
+ * `shade`   shadow tint, shadows are never pure black, they take
  *            the colour of the light that cast them
  * `hard`    0 = no shadow at all (flat overcast), 1 = razor sharp
  *            (direct noon sun). Interpolated between these.
@@ -294,7 +294,7 @@ export const BAND_HOUR = {
  * `weather` accepts either a WMO weather code (number) or one of our
  * own bands ('clear', 'cloud', 'fog', 'drizzle', 'rain', 'snow',
  * 'storm', 'wind'). The band form matters because 'wind' is not a
- * WMO condition — it is a state the site can be put into by hand.
+ * WMO condition, it is a state the site can be put into by hand.
  *
  * `bandId` is the time of day. It defaults to the clock, but the sun
  * engine overrides it, so "golden hour" means what it says.

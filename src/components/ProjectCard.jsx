@@ -11,7 +11,7 @@ export default function ProjectCard({ pin, index, onOpen, onMouseMove, onMouseLe
     /* The handlers live on .pin-cell, which NEVER transforms. If they
        sat on the tilting element, the lift would move the card out
        from under the pointer, firing leave, which resets the tilt,
-       which moves it back — a feedback loop that freezes the card
+       which moves it back, a feedback loop that freezes the card
        at rest. The cell's hit area is stable, so leave only fires
        when the pointer genuinely leaves. */
     <div

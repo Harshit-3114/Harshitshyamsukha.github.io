@@ -7,7 +7,7 @@ import { PROFILE, EXPERIENCE, CERTIFICATIONS, PROJECTS_DETAILED } from '../data/
  * A portfolio is a website. Recruiters print things.
  *
  * This block is hidden on screen and becomes the whole document when
- * you hit Ctrl+P — one clean page, ink-efficient, with the accent
+ * you hit Ctrl+P, one clean page, ink-efficient, with the accent
  * colours reduced to rules and labels. It is built from the same
  * records as the site, so it cannot drift from what you see.
  */
@@ -32,7 +32,7 @@ export default function PrintCV() {
         <h2>Profile</h2>
         <p>
           Final-year B.Tech CSE student at SRM Institute of Science &amp; Technology, Chennai.
-          Builds production systems across the stack — agentic LLM pipelines, forecasting
+          Builds production systems across the stack: agentic LLM pipelines, forecasting
           models and multi-service products. Red Hat Certified Specialist in Linux Diagnostics
           and Troubleshooting (EX342) and OpenShift Development I (DO188). Open to SDE
           internships and full-time roles from 2027.
@@ -43,7 +43,7 @@ export default function PrintCV() {
         <h2>Experience</h2>
         {EXPERIENCE.map((e) => (
           <div key={e.id} className="print-cv-item">
-            <h3>{e.title} — {e.company} <span className="print-cv-date">{e.date}</span></h3>
+            <h3>{e.title}: {e.company} <span className="print-cv-date">{e.date}</span></h3>
             {e.product && <p className="print-cv-sub">{e.product}</p>}
             <ul>
               {(e.highlights || []).map((h, i) => <li key={i}>{h}</li>)}
@@ -68,7 +68,7 @@ export default function PrintCV() {
         <h2>Certifications</h2>
         <ul className="print-cv-certs">
           {CERTIFICATIONS.map((c) => (
-            <li key={c.id}><strong>{c.title}</strong> — {c.issuer}, {c.date}</li>
+            <li key={c.id}><strong>{c.title}</strong>: {c.issuer}, {c.date}</li>
           ))}
         </ul>
       </section>

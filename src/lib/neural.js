@@ -3,7 +3,7 @@
  *
  * A real transformer, running in the browser, doing real work.
  *
- * The model is a MiniLM sentence encoder — six layers, 384
+ * The model is a MiniLM sentence encoder, six layers, 384
  * dimensions, 23 MB quantised. It runs through ONNX Runtime in a
  * Web Worker; nothing leaves the machine and nothing is sent to an
  * API.
@@ -12,7 +12,7 @@
  * zero-shot classifier uses: embed the visitor's sentence, embed a
  * set of anchor phrases, and compare. "make it feel like a 1980s
  * mainframe" lands on technical + dense + cold even though none of
- * those words are in it — because the encoder knows what a mainframe
+ * those words are in it, because the encoder knows what a mainframe
  * feels like.
  *
  * The model is loaded only when the visitor asks for it. Until then

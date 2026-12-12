@@ -21,8 +21,8 @@ function projectFile(p) {
   lines.push(`# ${p.title}`);
   lines.push('');
   lines.push(`${pad('category')}${p.category}`);
-  lines.push(`${pad('status')}${p.status || '—'}`);
-  lines.push(`${pad('date')}${p.date || '—'}`);
+  lines.push(`${pad('status')}${p.status || '-'}`);
+  lines.push(`${pad('date')}${p.date || '-'}`);
   if (p.stack?.length) lines.push(`${pad('stack')}${p.stack.join(' · ')}`);
   if (p.github) lines.push(`${pad('repo')}${p.github}`);
   if (p.demo) lines.push(`${pad('demo')}${p.demo}`);
@@ -77,9 +77,9 @@ function certFile(c) {
 
 function experienceFile(e) {
   const lines = [];
-  lines.push(`# ${e.title} — ${e.company}`);
+  lines.push(`# ${e.title}: ${e.company}`);
   lines.push('');
-  lines.push(`${pad('product')}${e.product || '—'}`);
+  lines.push(`${pad('product')}${e.product || '-'}`);
   lines.push(`${pad('dates')}${e.date}`);
   lines.push('');
   if (e.desc) { lines.push('## What the role was'); lines.push(''); lines.push(e.desc); lines.push(''); }
@@ -216,7 +216,7 @@ export function buildVfs() {
   files.set('/about.txt', ABOUT_TEXT);
   files.set('/contact.txt', CONTACT_TEXT);
   files.set('/resume.txt', RESUME_TEXT);
-  files.set('/now.json', '{\n  "currently": "This file is yours — edit it and the site updates.\n}\n');
+  files.set('/now.json', '{\n  "currently": "This file is yours: edit it and the site updates.\n}\n');
 
   addDir('/', [
     'about.txt', 'contact.txt', 'resume.txt', 'now.json',

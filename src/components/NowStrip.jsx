@@ -7,7 +7,7 @@ import React, { useEffect, useState } from 'react';
  * doing right now, which is the thing a hiring manager actually
  * wants to know.
  *
- * This reads /public/now.json — a plain file in the repository. Edit
+ * This reads /public/now.json, a plain file in the repository. Edit
  * it, push, and the site changes. No rebuild step, no CMS, no
  * database. The newest entry is dated, so it is honest about how
  * fresh it is.

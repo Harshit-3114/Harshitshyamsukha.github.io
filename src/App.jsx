@@ -61,6 +61,7 @@ export default function App() {
 
   /* ---------------- ui ---------------- */
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const topSentinelRef = useRef(null);
   const [showProjectModal, setShowProjectModal] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [filterTab, setFilterTab] = useState(initialTab);
@@ -182,9 +183,9 @@ export default function App() {
 
   const EGG_HINTS = {
     konami: { hint: "↑↑↓↓←→←→", found: foundEggs.includes('konami') },
-    rainbow: { hint: "Ctrl+Alt+R — rainbow mode", found: foundEggs.includes('rainbow') },
-    credits: { hint: "Ctrl+Alt+K — view credits", found: foundEggs.includes('credits') },
-    loading: { hint: "Ctrl+Alt+L — wait for it...", found: foundEggs.includes('loading') },
+    rainbow: { hint: "Ctrl+Alt+R: rainbow mode", found: foundEggs.includes('rainbow') },
+    credits: { hint: "Ctrl+Alt+K: view credits", found: foundEggs.includes('credits') },
+    loading: { hint: "Ctrl+Alt+L: wait for it...", found: foundEggs.includes('loading') },
     duck: { hint: "Type 'duck' for debugging help", found: foundEggs.includes('duck') },
     footer: { hint: "Click the footer 5 times", found: foundEggs.includes('footer') },
     gear: { hint: "Click the AI gear icon", found: foundEggs.includes('gear') },
@@ -278,7 +279,7 @@ export default function App() {
      and springs back on release carrying the pointer's velocity.
 
      Hover does NOT navigate. It expands the card and lets the tilt
-     track the pointer. The dossier opens on a CLICK, like a click —
+     track the pointer. The dossier opens on a CLICK, like a click,
      a one-second hover timer used to yank the dossier open while you
      were on your way to the next card, which made the grid
      impossible to cross. */
@@ -311,9 +312,14 @@ export default function App() {
 
   /* ---------------- scroll to top button ---------------- */
   useEffect(() => {
-    const handleScroll = () => setShowTopBtn(window.scrollY > 600);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const el = topSentinelRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setShowTopBtn(!entry.isIntersecting),
+      { threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   /* ---------------- void bleed ambience ---------------- */
@@ -392,7 +398,7 @@ export default function App() {
         setConsoleOpen((v) => !v);
       }
       /* shift+T opens the transformer. Deliberately not a browser
-         shortcut, and deliberately not plain T — a bare letter would
+         shortcut, and deliberately not plain T, a bare letter would
          fire while the visitor is just reading. */
       if (e.shiftKey && (e.key === 'T' || e.key === 't')) {
         e.preventDefault();
@@ -500,7 +506,7 @@ export default function App() {
 
   const shuffledPins = useMemo(() => {
     const arr = [...filteredPins];
-    // Seeded shuffle — deterministic per shuffleKey, avoids impure render calls.
+    // Seeded shuffle, deterministic per shuffleKey, avoids impure render calls.
     let seed = shuffleKey * 2654435761 % 2147483647;
     const rand = () => {
       seed = (seed * 1664525 + 1013904223) % 4294967296;
@@ -585,7 +591,7 @@ export default function App() {
   }, [handleTabChange, openProjectModal]);
 
   /* ---------------- the command palette's index ----------------
-     Every tab, every project, every credential, every action — one
+     Every tab, every project, every credential, every action, one
      keystroke away. The list is pure data; the actions are resolved
      by a single dispatcher when a command is chosen. */
   const commands = useMemo(() => {
@@ -609,7 +615,7 @@ export default function App() {
         label: p.title,
         icon: 'link',
         hint: p.company || p.issuer || p.institution || p.date,
-        /* every word this thing might be known by — the title alone is
+        /* every word this thing might be known by, the title alone is
            not enough. "Canit Pulse" is the product, not the title, and
            the palette has to answer to both. */
         search: [
@@ -714,7 +720,7 @@ export default function App() {
     const idx = filteredPins.findIndex((p) => p.id === selectedProject?.id);
     if (idx === -1) return;
     const next = (idx + dir + filteredPins.length) % filteredPins.length;
-    /* the dossier keeps the origin it opened from — it is the same
+    /* the dossier keeps the origin it opened from, it is the same
        surface, not a new one */
     openProjectModal(filteredPins[next], { origin: false });
   };
@@ -795,6 +801,7 @@ export default function App() {
     <>
       <PrintCV />
       <div className={`layout${konamiTriggered ? ' konami-' + konamiPhase : ''}${voidThemeActive ? ' void-theme' : ''}${rainbowMode ? ' rainbow-mode' : ''}${voidModePlus ? ' void-plus' : ''}`}>
+        <div ref={topSentinelRef} aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, width: 1, height: 1, pointerEvents: 'none' }} />
         <div className="morph-canvas" />
         <div className="liquid-atmosphere" aria-hidden="true">
           <span className="lg-orb lg-orb-a" />
@@ -883,7 +890,7 @@ export default function App() {
           <footer className="footer" onClick={() => { setFooterClicks((c) => { const n = c + 1; if (n >= 5) { setFooterFunny(true); markEgg('footer'); } return n; }); }}>
             <p>Designed &amp; Built by <span className="footer-name">{PROFILE.name}</span></p>
             <p className="build-time">
-              {footerFunny ? 'built with ◈ and ☕ — thanks for noticing!' : `built: ${BUILD_TIME}`} <span className="konami-hint">· ↑↑↓↓←→←→</span>
+              {footerFunny ? 'built with ◈ and ☕, thanks for noticing!' : `built: ${BUILD_TIME}`} <span className="konami-hint">· ↑↑↓↓←→←→</span>
               {footerClicks > 0 && !footerFunny && <span className="footer-taps"> · {footerClicks}/5</span>}
             </p>
           </footer>

@@ -5,7 +5,7 @@ import { PROFILE } from '../data/portfolio.js';
 const GH = PROFILE.githubHandle;
 
 /* ============================================================
-   GITHUB SURFACE — live stats, activity feed, contribution graph
+   GITHUB SURFACE: live stats, activity feed, contribution graph
    ============================================================ */
 
 export function GitHubStats({ username }) {

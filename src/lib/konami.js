@@ -2,7 +2,7 @@
  * THE KONAMI COUNTER
  *
  * This used to be a remote view counter, and it used to work. Then the
- * service that hosted it was shut down — its deployment now answers
+ * service that hosted it was shut down, its deployment now answers
  * every request with `402 DEPLOYMENT_DISABLED` and no CORS headers, so
  * the browser logged a CORS failure on every single page load and the
  * counter never once resolved.
@@ -10,7 +10,7 @@
  * So the count lives here now: in this browser, on this device.
  *
  * Which is honestly what it always was. A Konami counter is not a
- * metric — it is a receipt. You pull the lever, the number goes up,
+ * metric, it is a receipt. You pull the lever, the number goes up,
  * and nobody else's run touches yours.
  */
 
@@ -30,7 +30,7 @@ export function bumpKonamiRuns() {
   try {
     localStorage.setItem(KEY, String(next));
   } catch {
-    /* private mode — the counter is a nicety, not a requirement */
+    /* private mode, the counter is a nicety, not a requirement */
   }
   return next;
 }

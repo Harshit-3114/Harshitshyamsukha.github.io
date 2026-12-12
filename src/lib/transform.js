@@ -15,7 +15,7 @@
  *   gravity   how vertical the page stands
  *   flow      how the content reads
  *
- * The user's intent is a QUERY — a vector over those axes. Attention
+ * The user's intent is a QUERY, a vector over those axes. Attention
  * is scaled dot-product attention between that query and the tokens'
  * own keys, so the elements that best match the intent receive the
  * most of it, and the ones that do not, do not.
@@ -27,7 +27,7 @@
  *
  * The intent itself can come from a real language model: the NEURAL
  * path embeds the visitor's sentence with a transformer encoder and
- * compares it against each axis's anchors — zero-shot classification,
+ * compares it against each axis's anchors, zero-shot classification,
  * the same trick every zero-shot classifier uses.
  */
 
@@ -112,13 +112,13 @@ export const AXES = [
   },
 ];
 
-/* every anchor, in one list — used by the keyword matcher */
+/* every anchor, in one list, used by the keyword matcher */
 AXES.forEach((ax) => {
   ax.anchors = [...ax.negAnchors, ...ax.posAnchors];
 });
 
 /* ------------------------------------------------------------
-   PRESETS — hand-authored queries, always available
+   PRESETS: hand-authored queries, always available
    ------------------------------------------------------------ */
 export const PRESETS = [
   { id: 'reset', label: 'reset', hint: 'the site as it is', q: [0, 0, 0, 0, 0] },
@@ -135,7 +135,7 @@ export const PRESETS = [
 ];
 
 /* ------------------------------------------------------------
-   AFFINITY — how much each kind of element responds to each axis
+   AFFINITY: how much each kind of element responds to each axis
    ------------------------------------------------------------ */
 export const AFFINITY = {
   hero:   { density: 0.15, emphasis: 0.95, temp: 0.55, gravity: 0.95, flow: 0.7 },
@@ -150,7 +150,7 @@ export const AFFINITY = {
 };
 
 /* ------------------------------------------------------------
-   THE TOKENS — the elements the transformer reads
+   THE TOKENS: the elements the transformer reads
    ------------------------------------------------------------ */
 export const TOKEN_SELECTORS = [
   { sel: '.about-name', kind: 'hero' },
@@ -185,7 +185,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /**
  * Collect the tokens from the live DOM.
  *
- * The embedding of a token is not a learned vector — it is its
+ * The embedding of a token is not a learned vector, it is its
  * affinity: which axes it listens to. That is the only thing that
  * matters for how it should respond.
  */

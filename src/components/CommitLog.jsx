@@ -5,7 +5,7 @@ import Icon from './Icon.jsx';
  * THE COMMIT HISTORY
  *
  * Every portfolio is a finished thing. This is the thing being
- * finished — the real commit history of this repository, pulled from
+ * finished, the real commit history of this repository, pulled from
  * the GitHub API, laid out as a timeline.
  *
  * It is the most honest thing a portfolio can show: the actual

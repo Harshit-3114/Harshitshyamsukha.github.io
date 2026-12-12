@@ -9,7 +9,7 @@ import Icon from './Icon.jsx';
  * account at the centre, every public repository orbiting it, sized by
  * how much work is in it.
  *
- * The layout is deterministic — a phyllotaxis spiral, so the same
+ * The layout is deterministic, a phyllotaxis spiral, so the same
  * account always draws the same constellation. It is not a physics
  * simulation because a graph that jitters every time you look at it
  * is a graph you stop looking at. You can drag any node and it stays
@@ -26,7 +26,7 @@ function layout(nodes, w, h) {
   const golden = Math.PI * (3 - Math.sqrt(5));
 
   return nodes.map((repo, i) => {
-    /* the hub owns the centre — every node starts outside it */
+    /* the hub owns the centre, every node starts outside it */
     const t = (i + 1) / (n + 0.5);
     const r = maxR * Math.sqrt(t);
     const a = i * golden;
@@ -80,8 +80,8 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
             return {
               id: r.id,
               name: r.name,
-              desc: r.description || 'No description yet — the code is the description.',
-              lang: r.language || '—',
+              desc: r.description || 'No description yet: the code is the description.',
+              lang: r.language || '-',
               stars: r.stargazers_count || 0,
               url: r.html_url,
               pushed: r.pushed_at,
@@ -151,7 +151,7 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
               {loading
                 ? 'plotting the field…'
                 : failed
-                  ? 'the API is out of reach — try again later'
+                  ? 'the API is out of reach: try again later'
                   : `${nodes.length} public repositories, plotted by weight`}
             </p>
           </div>
@@ -200,7 +200,7 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
               onPointerDown={(e) => onPointerDown(e, n)}
               tabIndex={0}
               role="link"
-              aria-label={`${n.name} — ${n.lang}, ${n.stars} stars`}
+              aria-label={`${n.name}: ${n.lang}, ${n.stars} stars`}
               onKeyDown={(e) => { if (e.key === 'Enter') window.open(n.url, '_blank', 'noopener'); }}
             >
               <circle className="const-halo" r={n.size + 8} />

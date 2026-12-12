@@ -1,11 +1,11 @@
 /* ============================================================
-   AMBIENCE LAYER — the instrument set
+   AMBIENCE LAYER: the instrument set
    Status bar · command palette · weather field · constellation
    rain terminal · focus mode · shared-element modal
    ============================================================ */
 
 /* ------------------------------------------------------------
-   THE STATUS BAR — an application instrument strip
+   THE STATUS BAR: an application instrument strip
    ------------------------------------------------------------ */
 .status-bar {
   position: fixed;
@@ -30,7 +30,17 @@
   height: 2px;
   background: var(--c-violet);
   transform-origin: left center;
-  transition: transform 90ms linear;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll(root)) {
+  .sb-progress {
+    animation: sb-progress-fill linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes sb-progress-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
 }
 .sb-inner {
   display: flex;
@@ -434,7 +444,7 @@
 }
 
 /* ------------------------------------------------------------
-   THE CONSOLE — command line in the corner
+   THE CONSOLE: command line in the corner
    ------------------------------------------------------------ */
 .console {
   position: fixed;
@@ -637,7 +647,7 @@
 }
 
 /* ------------------------------------------------------------
-   NAV TOOL BUTTONS — command palette, sound, focus
+   NAV TOOL BUTTONS: command palette, sound, focus
    ------------------------------------------------------------ */
 .nav-tool-btn {
   display: inline-flex;
@@ -675,7 +685,7 @@
 }
 
 /* ------------------------------------------------------------
-   FOCUS MODE — one column, nothing else
+   FOCUS MODE: one column, nothing else
    ------------------------------------------------------------ */
 .focus-mode .nav-island,
 .focus-mode .status-bar,
@@ -728,7 +738,7 @@
 }
 
 /* ------------------------------------------------------------
-   HOVER — gated behind pointer capability.
+   HOVER: gated behind pointer capability.
    Touch devices fake :hover and leave it stuck after a tap, so
    every hover-only style must be capability-gated.
    ------------------------------------------------------------ */
@@ -743,12 +753,12 @@
 }
 
 /* ------------------------------------------------------------
-   SHARED-ELEMENT MODAL — the card opens into the dossier
+   SHARED-ELEMENT MODAL: the card opens into the dossier
    ------------------------------------------------------------ */
 .modal-shell.is-flip {
   /* The shared-element path owns the shell's transform and opacity
      outright. The base rule parks it at opacity 0 and lets the
-     modalIn animation fade it up — but that animation is disabled
+     modalIn animation fade it up, but that animation is disabled
      here (it would fight the transform), so without this the shell
      stays at zero opacity and the dossier opens as a blank screen. */
   animation: none !important;
@@ -786,7 +796,7 @@
 .modal-swap { animation: modalSwapIn 200ms var(--ease-out) both; }
 
 /* ------------------------------------------------------------
-   SPECTACLES — the set pieces
+   SPECTACLES: the set pieces
    ------------------------------------------------------------ */
 .spectacle {
   position: fixed;
@@ -824,7 +834,7 @@
 }
 
 /* ------------------------------------------------------------
-   THE NOW STRIP — what I am doing right now
+   THE NOW STRIP: what I am doing right now
    ------------------------------------------------------------ */
 .now-strip {
   display: flex;
@@ -964,7 +974,7 @@
 }
 
 /* ------------------------------------------------------------
-   THE SIGIL — a compass rose for a person
+   THE SIGIL: a compass rose for a person
    ------------------------------------------------------------ */
 .about-avatar-wrap {
   position: relative;
@@ -1026,7 +1036,7 @@
 .void-theme .sigil-sun { fill: var(--c-violet-2); }
 
 /* ------------------------------------------------------------
-   THE LIGHT TABLE — the sun slider in the console
+   THE LIGHT TABLE: the sun slider in the console
    ------------------------------------------------------------ */
 .console-sun {
   display: flex;
@@ -1076,7 +1086,7 @@
 .console-sun-range:focus-visible { outline: 2px solid var(--c-amber); outline-offset: 3px; }
 
 /* ------------------------------------------------------------
-   REDUCED MOTION — no weather field, no tilt, no drift
+   REDUCED MOTION: no weather field, no tilt, no drift
    ------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   .sb-progress { transition: none; }

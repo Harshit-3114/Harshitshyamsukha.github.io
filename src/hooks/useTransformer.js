@@ -6,7 +6,7 @@ import { AXES, PRESETS, attend, collectTokens, keywordQuery, presetQuery } from 
  *
  * Holds the intent, runs the attention over the live DOM, and writes
  * the result back as CSS custom properties. Nothing is re-rendered by
- * React when the transform changes — the browser does the work, which
+ * React when the transform changes, the browser does the work, which
  * is why dragging the focus slider stays at 60fps.
  *
  * The transform is OFF until the visitor asks for it. A site that
@@ -136,7 +136,7 @@ export default function useTransformer({ tab } = {}) {
   /* ---- the neural path --------------------------------------------
      The encoder is 23 MB of quantised weights. It is only ever
      downloaded because the visitor asked for it, and it stays in this
-     machine — the page never calls an API with what they type. */
+     machine, the page never calls an API with what they type. */
   const loadNeural = useCallback(async () => {
     setNeuralLoading(true);
     setNeuralError(null);
@@ -148,7 +148,7 @@ export default function useTransformer({ tab } = {}) {
       setNeuralProgress(null);
       return true;
     } catch {
-      setNeuralError('the encoder could not be loaded — the keyword path still works');
+      setNeuralError('the encoder could not be loaded: the keyword path still works');
       setNeuralProgress(null);
       return false;
     } finally {
@@ -174,7 +174,7 @@ export default function useTransformer({ tab } = {}) {
         setNeuralQuery(result.q, { label: t, detail: result.detail });
         return true;
       } catch {
-        setNeuralError('the encoder failed — falling back to keywords');
+        setNeuralError('the encoder failed: falling back to keywords');
         return applyText(t);
       }
     }

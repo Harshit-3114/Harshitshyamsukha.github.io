@@ -68,7 +68,7 @@ export default function Console({
         push('out', `  joined        ${String(u.created_at || '').slice(0, 10)}`);
         push('ok', `  ✓ resolved ${u.login}`);
       } catch {
-        push('err', '  ! offline — cached values');
+        push('err', '  ! offline: cached values');
       }
 
       push('cmd', `$ gh api /users/${username}/repos?sort=updated`);
@@ -90,7 +90,7 @@ export default function Console({
 
       if (alive) {
         setLog(out);
-        /* the opening readout is already history — print it whole
+        /* the opening readout is already history, print it whole
            rather than making the visitor wait for it to type */
         setTyped(out.reduce((n, l) => n + l.text.length + 1, 0));
       }
@@ -247,7 +247,7 @@ export default function Console({
         aria-label="Toggle the console"
       >
         <span className="rt-lights"><i /><i /><i /></span>
-        <span className="console-title">console — gh api · weather · shell</span>
+        <span className="console-title">console: gh api · weather · shell</span>
         <span className="console-hint">try “thor”</span>
         <span className="rt-chevron"><Icon name="arrowUp" size={11} style={{ transform: open ? 'rotate(180deg)' : 'none' }} /></span>
       </button>
@@ -298,7 +298,7 @@ export default function Console({
             />
           </form>
 
-          {/* the light table — drag the sun across the day */}
+          {/* the light table, drag the sun across the day */}
           <div className="console-sun">
             <span className="console-sun-label">☀</span>
             <input

@@ -6,7 +6,7 @@ import { useReveal } from '../hooks/useReveal.js';
 import { PROFILE } from '../data/portfolio.js';
 
 /* ============================================================
-   ABOUT — Editorial Split
+   ABOUT: Editorial Split
    Massive type on the left, staged content on the right
    ============================================================ */
 
@@ -47,9 +47,7 @@ export function About({ onNavigate, onGitHubClick, ambience }) {
         </p>
         <NowStrip />
         <p className="about-role">
-          Software Engineer — AI/ML &amp; Full-Stack. I build production systems across the
-          stack: agentic LLM pipelines, forecasting models, and multi-service products that
-          survive real users. Currently a final-year B.Tech CSE student at SRMIST, Chennai.
+          Software engineer building AI/ML and full-stack systems in production: agentic LLM pipelines, forecasting, multi-service products. Final-year B.Tech CSE at SRMIST.
         </p>
         <div className="about-tags">
           <span>AI / ML</span>
@@ -89,16 +87,16 @@ export function About({ onNavigate, onGitHubClick, ambience }) {
           <dl className="fact-list">
             <div className="fact-row">
               <dt>Education</dt>
-              <dd>B.Tech CSE (Core) — Computing Technologies, SRMIST · 2023–2027</dd>
+              <dd>B.Tech CSE (Core): Computing Technologies, SRMIST · 2023-2027</dd>
             </div>
             <div className="fact-row">
               <dt>Certification</dt>
-              <dd>Red Hat Certified Specialist — Linux Diagnostics &amp; Troubleshooting (EX342)<br />
+              <dd>Red Hat Certified Specialist: Linux Diagnostics &amp; Troubleshooting (EX342)<br />
                 Red Hat OpenShift Development I (DO188)</dd>
             </div>
             <div className="fact-row">
               <dt>Experience</dt>
-              <dd>Web Developer Intern, CanIT Solutions — Canit Pulse SaaS</dd>
+              <dd>Web Developer Intern, CanIT Solutions: Canit Pulse SaaS</dd>
             </div>
             <div className="fact-row">
               <dt>Based in</dt>
@@ -108,7 +106,6 @@ export function About({ onNavigate, onGitHubClick, ambience }) {
         </div>
 
         <div className="about-panel tone-indigo">
-          <span className="eyebrow tone-indigo">Core languages</span>
           <div className="about-card-tags">
             {['Python', 'TypeScript', 'JavaScript', 'C', 'C++', 'Java', 'SQL', 'Bash'].map((t) => (
               <span key={t} className="about-card-tag">{t}</span>
@@ -117,7 +114,6 @@ export function About({ onNavigate, onGitHubClick, ambience }) {
         </div>
 
         <div className="about-panel tone-teal">
-          <span className="eyebrow tone-teal">Frameworks &amp; infrastructure</span>
           <div className="about-card-tags">
             {['React', 'FastAPI', 'Node.js', 'PyTorch', 'LangGraph', 'FAISS', 'Docker', 'Kubernetes', 'Red Hat OpenShift', 'PostgreSQL', 'Supabase', 'MinIO', 'GitHub Actions'].map((t) => (
               <span key={t} className="about-card-tag">{t}</span>
@@ -126,7 +122,6 @@ export function About({ onNavigate, onGitHubClick, ambience }) {
         </div>
 
         <div className="about-panel tone-wine">
-          <span className="eyebrow tone-wine">AI / ML stack</span>
           <div className="about-card-tags">
             {['Llama 3', 'Phi-3 Mini', 'Gemini', 'Groq', 'NVIDIA NIM', 'Ollama', 'LoRA / QLoRA', 'HuggingFace', 'Sentence Transformers', 'MuRIL', 'GDELT', 'ACLED', 'Pandas', 'scikit-learn'].map((t) => (
               <span key={t} className="about-card-tag">{t}</span>
@@ -139,7 +134,7 @@ export function About({ onNavigate, onGitHubClick, ambience }) {
 }
 
 /* ============================================================
-   ABOUT CARDS — layered paper stack
+   ABOUT CARDS: layered paper stack
    ============================================================ */
 
 const ABOUT_CARDS = [
@@ -150,8 +145,8 @@ const ABOUT_CARDS = [
     onClick: 'credentials',
     rows: [
       { strong: 'B.Tech CSE (Core)' },
-      { text: 'Computing Technologies — SRM Institute of Science & Technology, Chennai' },
-      { mono: 'Aug 2023 — May 2027' },
+      { text: 'Computing Technologies: SRM Institute of Science & Technology, Chennai' },
+      { mono: 'Aug 2023 - May 2027' },
     ],
     tags: ['Compiler Design', 'Software Engineering', 'Data Science', 'DevOps'],
   },
@@ -161,8 +156,8 @@ const ABOUT_CARDS = [
     tone: 'wine',
     onClick: 'credentials',
     rows: [
-      { text: 'Red Hat Certified Specialist — Linux Diagnostics & Troubleshooting (EX342)' },
-      { text: 'Red Hat OpenShift Development I (DO188) — Containers with Podman' },
+      { text: 'Red Hat Certified Specialist: Linux Diagnostics & Troubleshooting (EX342)' },
+      { text: 'Red Hat OpenShift Development I (DO188), Containers with Podman' },
     ],
     tags: ['DSA in C', 'DBMS', 'Operating Systems'],
   },
@@ -213,12 +208,12 @@ const ABOUT_CARDS = [
     tone: 'indigo',
     onClick: 'ai',
     rows: [
-      { text: "IEEE conference paper 'Mechanistic Hazard Ensembles for Geopolitical Forecasting' — Brier 0.0760 with the crowd forecaster combined" },
-      { text: 'TRACE — paper draft on certified leave-f-out influence in federated learning, with the full implementation' },
-      { text: 'DSFS / TRUST-CFE — IEEE-format paper outline for trust-weighted societal friction estimation' },
-      { text: 'SkillRoute — implementation notes and a security audit; the source was never published' },
-      { text: 'LLM-IoT Bridge — B.Tech project report on LLM-integrated IoT systems' },
-      { text: 'Kissan AI — multimodal crop disease detection academic report' },
+      { text: "IEEE conference paper 'Mechanistic Hazard Ensembles for Geopolitical Forecasting': Brier 0.0760 with the crowd forecaster combined" },
+      { text: 'TRACE: paper draft on certified leave-f-out influence in federated learning, with the full implementation' },
+      { text: 'DSFS / TRUST-CFE: IEEE-format paper outline for trust-weighted societal friction estimation' },
+      { text: 'SkillRoute: implementation notes and a security audit; the source was never published' },
+      { text: 'LLM-IoT Bridge: B.Tech project report on LLM-integrated IoT systems' },
+      { text: 'Kissan AI: multimodal crop disease detection academic report' },
     ],
   },
   {
@@ -237,7 +232,7 @@ const ABOUT_CARDS = [
     tone: 'sage',
     onClick: 'all',
     tags: ['AI / ML', 'Systems Programming', 'Linux', 'DevOps', 'Conflict Forecasting', 'NLP', 'Containerization', 'Open Source'],
-    rows: [{ text: 'Chennai, India — Open to SDE internships' }],
+    rows: [{ text: 'Chennai, India, Open to SDE internships' }],
   },
 ];
 

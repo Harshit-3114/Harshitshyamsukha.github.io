@@ -1,13 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * SPECTACLES — the set pieces.
+ * SPECTACLES: the set pieces.
  *
  * Some phrases are not weather. "Dracarys" is dragonfire crossing the
  * screen. "Spidey" is webs. "Smash" is the glass going. "Snap" is the
  * light going.
  *
- * Each one is a single canvas timeline — a progress value from 0 to 1
+ * Each one is a single canvas timeline, a progress value from 0 to 1
  * that every effect draws against. That keeps them all in step with
  * the page and, more importantly, keeps them interruptible: the effect
  * unmounts the moment it is over and the site carries on.
@@ -32,7 +32,7 @@ function flameBlob(ctx, x, y, r, alpha, hue) {
 /* ---------- the effects ---------- */
 
 const EFFECTS = {
-  /* DRAKARYS — a streak of fire crossing the screen */
+  /* DRAKARYS: a streak of fire crossing the screen */
   fire: {
     duration: 2200,
     render(ctx, w, h, p, s) {
@@ -54,7 +54,7 @@ const EFFECTS = {
 
       ctx.globalCompositeOperation = 'lighter';
 
-      /* the trail — a chain of blobs, hottest at the head */
+      /* the trail, a chain of blobs, hottest at the head */
       const STEPS = 34;
       for (let i = STEPS; i >= 0; i--) {
         const t = head - (i / STEPS) * 0.5;
@@ -115,7 +115,7 @@ const EFFECTS = {
     },
   },
 
-  /* SPIDEY — webs from two corners */
+  /* SPIDEY: webs from two corners */
   webs: {
     duration: 2600,
     render(ctx, w, h, p, s) {
@@ -184,7 +184,7 @@ const EFFECTS = {
     },
   },
 
-  /* SMASH — the glass goes */
+  /* SMASH: the glass goes */
   smash: {
     duration: 2400,
     render(ctx, w, h, p, s) {
@@ -243,7 +243,7 @@ const EFFECTS = {
     },
   },
 
-  /* SNAP — half the light goes */
+  /* SNAP: half the light goes */
   snap: {
     duration: 2600,
     render(ctx, w, h, p, s) {
@@ -275,7 +275,7 @@ const EFFECTS = {
     },
   },
 
-  /* THE FLASH — everything moves at once */
+  /* THE FLASH: everything moves at once */
   speed: {
     duration: 2200,
     render(ctx, w, h, p, s) {
@@ -312,7 +312,7 @@ const EFFECTS = {
     },
   },
 
-  /* KRYPTONITE — green gets into the paper */
+  /* KRYPTONITE: green gets into the paper */
   kryptonite: {
     duration: 3000,
     render(ctx, w, h, p, s) {      const fade = Math.sin(Math.min(1, p) * Math.PI);
@@ -356,7 +356,7 @@ const EFFECTS = {
     },
   },
 
-  /* VIBRANIUM — violet shimmer */
+  /* VIBRANIUM: violet shimmer */
   vibranium: {
     duration: 2800,
     render(ctx, w, h, p, s) {
@@ -385,7 +385,7 @@ const EFFECTS = {
     },
   },
 
-  /* DEATH STAR — a very large hole in the sky */
+  /* DEATH STAR: a very large hole in the sky */
   blast: {
     duration: 2600,
     render(ctx, w, h, p) {

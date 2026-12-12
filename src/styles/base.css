@@ -1,5 +1,5 @@
 /* ============================================================
-   BASE — paper ground, espresso ink, film grain
+   BASE: paper ground, espresso ink, film grain
    ============================================================ */
 
 *,
@@ -130,7 +130,7 @@ svg {
    TILT AXES
    Registered so they are animatable custom properties. Without
    @property, a custom property is an untyped token and cannot be
-   transitioned — so the spring release silently snapped instead of
+   transitioned, so the spring release silently snapped instead of
    animating. Now the spring runs on the axis itself, which also
    makes it interruptible: re-targeting mid-flight re-targets the
    property, not a snapshot.
@@ -161,7 +161,7 @@ svg {
 }
 
 /* ------------------------------------------------------------
-   FILM GRAIN — fixed, pointer-events-none, systemic layer only
+   FILM GRAIN: fixed, pointer-events-none, systemic layer only
    ------------------------------------------------------------ */
 .grain-canvas {
   position: fixed;
@@ -181,7 +181,7 @@ svg {
 }
 
 /* ------------------------------------------------------------
-   SKY FIELD — the ambient light behind the content
+   SKY FIELD: the ambient light behind the content
    ------------------------------------------------------------ */
 .morph-canvas {
   position: fixed;
@@ -206,13 +206,13 @@ svg {
   position: relative;
   min-height: 100dvh;
   isolation: isolate;
-  /* the theme canvas lives here, not on body — so .void-theme can swap it */
+  /* the theme canvas lives here, not on body, so .void-theme can swap it */
   background: var(--c-canvas);
   color: var(--c-ink);
   transition: background-color var(--dur-2) var(--ease-out);
 }
 
-/* technical hairline grid — blueprint, not decoration */
+/* technical hairline grid, blueprint, not decoration */
 .layout::before {
   content: "";
   position: fixed;
@@ -321,7 +321,7 @@ svg {
 }
 
 /* ------------------------------------------------------------
-   DOUBLE BEZEL (Doppelrand) — nested enclosure primitives
+   DOUBLE BEZEL (Doppelrand), nested enclosure primitives
    Outer shell holds an inner core with a concentric radius.
    ------------------------------------------------------------ */
 .bezel {
@@ -368,7 +368,7 @@ svg {
   background: var(--tone, var(--c-magenta));
 }
 /* in the Void theme the tones are graphite, which disappears on a
-   graphite canvas — lift the rule to the paper colour instead */
+   graphite canvas, lift the rule to the paper colour instead */
 .void-theme .section-title::before {
   background: var(--c-ink-2);
 }
@@ -388,7 +388,7 @@ svg {
 }
 
 /* ============================================================
-   HOVER — gated behind pointer capability.
+   HOVER: gated behind pointer capability.
    Touch devices fake :hover and leave it stuck after a tap,
    so every hover-only style must be capability-gated.
    ============================================================ */
@@ -403,7 +403,7 @@ svg {
    PRESS FEEDBACK
    The browser tap highlight is disabled, so every control needs
    its own :active state. Native buttons respond when the finger
-   LANDS, not when it lifts — that is what :active gives us.
+   LANDS, not when it lifts, that is what :active gives us.
    ============================================================ */
 .btn:active,
 .btn-primary:active {

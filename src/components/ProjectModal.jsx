@@ -28,7 +28,6 @@ function Block({ icon, label, children }) {
 }
 
 export default function ProjectModal({ project, origin, onClose, onNav, onOpenById, onGitHubClick }) {
-  const [showHint, setShowHint] = useState(false);
   const [closing, setClosing] = useState(false);
   const [navCount, setNavCount] = useState(0);
   const closeTimer = useRef(null);
@@ -82,7 +81,7 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
     /* Measure the shell with NO transform on it. The base rule scales
        it by 0.97 for its own entrance animation, and a scaled
        getBoundingClientRect would make the shared-element transform
-       start 3% too large — the card would visibly overshoot the
+       start 3% too large, the card would visibly overshoot the
        shell it is supposed to become. */
     shell.style.transform = 'none';
     const r = shell.getBoundingClientRect();
@@ -121,14 +120,13 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
     };
   }, [requestClose]);
 
-  // show the "scroll" hint only while there is more to reach
+  // fade the bottom edge of the right column only while there is more to reach
   useEffect(() => {
     if (!project) return;
     const update = () => {
       const el = document.querySelector('.modal-right');
-      if (!el) { setShowHint(false); return; }
+      if (!el) return;
       const more = el.scrollHeight - el.clientHeight - el.scrollTop > 24;
-      setShowHint(more);
       el.classList.toggle('has-more', more);
     };
     update();
@@ -340,13 +338,6 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
         <button className="modal-close" onClick={requestClose} aria-label="Close">
           <Icon name="close" size={14} />
         </button>
-
-        {showHint && (
-          <span className="scroll-hint">
-            <Icon name="arrowUp" size={11} style={{ transform: 'rotate(180deg)' }} />
-            Scroll for more
-          </span>
-        )}
       </div>
 
       <button className="modal-nav-btn next" aria-label="Next project" onClick={(e) => { e.stopPropagation(); handleNav(1); }}>

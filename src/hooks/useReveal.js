@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /* ============================================================
-   USE REVEAL — IntersectionObserver-driven scroll interpolation
+   USE REVEAL: IntersectionObserver-driven scroll interpolation
    Never binds to window 'scroll' (avoids per-frame reflow).
    ============================================================ */
 export function useReveal(options = {}) {

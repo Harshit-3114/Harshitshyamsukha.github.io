@@ -2,7 +2,7 @@ import React from 'react';
 import { useReveal } from './useReveal.js';
 
 /* ============================================================
-   WORD REVEAL — words fade up one at a time on entry
+   WORD REVEAL: words fade up one at a time on entry
    ============================================================ */
 export function WordReveal({ text, className = '' }) {
   const [ref, visible] = useReveal({ threshold: 0.2 });

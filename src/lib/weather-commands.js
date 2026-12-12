@@ -4,27 +4,27 @@
  * The console in the corner of the page takes a phrase and dresses the
  * site to match. Some phrases are plain ("rain", "fog", "clear"), some
  * are films ("let it rain", "here comes the rain again"), and a great
- * many are from the universes people actually watch — Marvel, DC,
+ * many are from the universes people actually watch, Marvel, DC,
  * Netflix, Hotstar, Prime Video, Hulu, Peacock, HBO.
  *
  * Each entry resolves to a WEATHER BAND and, optionally, a TIME BAND.
  * The bands are the same ones the live ambience engine uses, so a
- * typed command and a real forecast land in exactly the same place —
+ * typed command and a real forecast land in exactly the same place,
  * there is one lighting model, not two.
  *
  * Some phrases are not weather at all. Those are SPECTACLES: set
- * pieces that fire across the screen — dragonfire, spider webs, a
+ * pieces that fire across the screen, dragonfire, spider webs, a
  * Hulk going through the glass, a snap, the Flash.
  *
  * Matching is substring-based and forgiving on purpose. People type
- * "make it rain", "let it rain please", "thunder" — all of them
+ * "make it rain", "let it rain please", "thunder", all of them
  * should land.
  */
 
 export const TIME_BANDS = ['dawn', 'morning', 'afternoon', 'evening', 'dusk', 'night'];
 
 /* ------------------------------------------------------------
-   SPECTACLES — the set pieces
+   SPECTACLES: the set pieces
    ------------------------------------------------------------ */
 export const SPECTACLES = [
   {
@@ -94,7 +94,7 @@ export const SPECTACLES = [
 ];
 
 /* ------------------------------------------------------------
-   WEATHER — everything that changes the light
+   WEATHER: everything that changes the light
    ------------------------------------------------------------ */
 export const WEATHER_COMMANDS = [
   /* --- MARVEL --- */
@@ -289,7 +289,7 @@ const contains = (raw, phrases) => phrases.some((p) => raw.includes(p));
 /**
  * Find what a phrase means.
  *
- * Spectacles win over weather — if someone says "dragonfire" they want
+ * Spectacles win over weather, if someone says "dragonfire" they want
  * the fire, not a drizzle.
  */
 export function parseCommand(text) {

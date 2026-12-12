@@ -1,5 +1,5 @@
 /* ============================================================
-   LIQUID GLASS — iOS 26-inspired material, depth and motion
+   LIQUID GLASS: iOS 26-inspired material, depth and motion
    ------------------------------------------------------------
    The Chromatic Alabaster identity stays underneath: the same ink,
    the same discipline colours, the same live sun and weather. What
@@ -72,7 +72,7 @@
 }
 
 /* ------------------------------------------------------------
-   THE LIGHT FIELD — colour behind the glass
+   THE LIGHT FIELD: colour behind the glass
    The weather canvas still owns the weather. These slow masses of
    colour are what make transmission visible instead of milky.
    ------------------------------------------------------------ */
@@ -139,7 +139,7 @@
   max-width: var(--container);
   padding-left: var(--gutter);
   padding-right: var(--gutter);
-  padding-top: clamp(116px, 10vw, 156px);
+  padding-top: 96px;
 }
 
 .about-hero {
@@ -207,7 +207,8 @@
 }
 .grid-head { margin-bottom: var(--sp-8); }
 .grid-head-note {
-  max-width: 38ch;
+  max-width: 65ch;
+  text-align: left;
   font-size: 11.5px;
   line-height: 1.75;
   padding: 10px 14px;
@@ -228,7 +229,7 @@
 }
 .void-theme .eyebrow { background: rgba(255, 255, 255, 0.04); }
 
-/* every bento row now fills all twelve tracks — no accidental gap */
+/* every bento row now fills all twelve tracks, no accidental gap */
 .bento {
   gap: clamp(16px, 1.6vw, 24px);
   grid-auto-flow: dense;
@@ -237,7 +238,7 @@
 .bento > *:nth-child(6n + 6) { grid-column: span 6; }
 
 /* ------------------------------------------------------------
-   THE MATERIAL — shared surface language
+   THE MATERIAL: shared surface language
    ------------------------------------------------------------ */
 .about-panel,
 .about-card,
@@ -441,7 +442,7 @@
 }
 
 /* ------------------------------------------------------------
-   CONTROLS — response on press, never only on release
+   CONTROLS: response on press, never only on release
    ------------------------------------------------------------ */
 .btn,
 .contact-btn {
@@ -539,7 +540,7 @@ select:focus-visible {
 }
 
 /* ------------------------------------------------------------
-   THE DOSSIER — a thick sheet of glass over a dimmed scene
+   THE DOSSIER: a thick sheet of glass over a dimmed scene
    ------------------------------------------------------------ */
 .modal-overlay {
   background: rgba(18, 20, 28, 0.30);
@@ -588,15 +589,9 @@ select:focus-visible {
 }
 .void-theme .modal-close,
 .void-theme .modal-nav-btn { background: rgba(255, 255, 255, 0.07); }
-.scroll-hint {
-  background: rgba(24, 26, 35, 0.76);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 24px -12px rgba(0, 0, 0, 0.42);
-  backdrop-filter: blur(14px);
-}
 
 /* ------------------------------------------------------------
-   COMMAND PALETTE — materializes from the top, exits on the same path
+   COMMAND PALETTE: materializes from the top, exits on the same path
    ------------------------------------------------------------ */
 .cp-overlay {
   background: rgba(20, 22, 31, 0.24);
@@ -792,7 +787,7 @@ select:focus-visible {
 }
 
 /* ------------------------------------------------------------
-   HOVER — liquid surfaces lift, brighten and catch the light
+   HOVER: liquid surfaces lift, brighten and catch the light
    ------------------------------------------------------------ */
 @media (hover: hover) and (pointer: fine) {
   .pin-card:hover {
@@ -849,7 +844,7 @@ select:focus-visible {
 }
 
 /* ------------------------------------------------------------
-   RESPONSIVE — the material gets lighter, the layout stays useful
+   RESPONSIVE: the material gets lighter, the layout stays useful
    ------------------------------------------------------------ */
 @media (max-width: 1180px) {
   .about-hero { grid-template-columns: minmax(0, 1fr); }
@@ -869,13 +864,13 @@ select:focus-visible {
   .grid-head-note { text-align: left; }
   .pin-card-inner { padding: var(--sp-5); }
   /* the desktop span-6 rule above is later in the cascade than
-     layout.css's mobile collapse, so it must be undone here —
+     layout.css's mobile collapse, so it must be undone here,
      otherwise span 6 on a 1-column grid squeezes cards into
      implicit tracks */
   .bento { grid-template-columns: minmax(0, 1fr); }
   .bento > *,
   .bento > *:nth-child(n) { grid-column: span 1; }
-  /* a full-bleed card has nowhere to expand into — on narrow
+  /* a full-bleed card has nowhere to expand into, on narrow
      screens the hover growth would clip against the viewport
      edge and stretch the scroll width. The lift stays; the
      scale goes. */
@@ -890,7 +885,7 @@ select:focus-visible {
 }
 
 /* ------------------------------------------------------------
-   ACCESSIBILITY — reduced motion, transparency and contrast
+   ACCESSIBILITY: reduced motion, transparency and contrast
    ------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   .lg-orb,

@@ -5,8 +5,8 @@
  * comes from the same corner forever, which is the one thing that
  * makes a "living" design feel fake.
  *
- * So the site computes where the sun actually is — declination and
- * hour angle for the site's latitude — and uses it for two things:
+ * So the site computes where the sun actually is, declination and
+ * hour angle for the site's latitude, and uses it for two things:
  *
  *   the SHADOWS   their direction follows the hour; their length
  *                 follows how high the sun is. A 7am shadow lies

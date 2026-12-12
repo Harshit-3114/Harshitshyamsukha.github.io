@@ -1,5 +1,5 @@
 /* ============================================================
-   THE TRANSFORMER — the layout as the output of attention
+   THE TRANSFORMER: the layout as the output of attention
    ============================================================ */
 
 :root {
@@ -18,7 +18,7 @@
 }
 
 /* ------------------------------------------------------------
-   PAGE LEVEL — the intent, applied to the whole document
+   PAGE LEVEL: the intent, applied to the whole document
    ------------------------------------------------------------ */
 body {
   line-height: calc(1.65 + var(--tf-lead));
@@ -86,7 +86,7 @@ body {
 }
 
 /* ------------------------------------------------------------
-   ELEMENT LEVEL — the attention, applied per token
+   ELEMENT LEVEL: the attention, applied per token
    ------------------------------------------------------------ */
 html[data-tf="on"] .pin-title {
   font-weight: calc(400 + var(--tf-e) * 190);
@@ -110,7 +110,7 @@ html[data-tf="on"] [data-tf="title"] {
   letter-spacing: calc(-0.03em + var(--tf-e) * 0.012em);
 }
 
-/* the attention map — every token, lit by how much of the intent
+/* the attention map, every token, lit by how much of the intent
    it received */
 .tf-viz [data-tf] {
   outline: 1px solid color-mix(in srgb, var(--c-violet) calc(var(--tf-a) * 85%), transparent);
@@ -167,7 +167,7 @@ html[data-tf="on"] [data-tf="title"] {
 .tf-panel-close:hover { color: var(--c-panel-ink); border-color: var(--c-panel-ink); }
 .tf-panel-body { padding: var(--sp-3); max-height: 70vh; overflow-y: auto; }
 
-/* the active indicator — dark when the transformer is idle */
+/* the active indicator, dark when the transformer is idle */
 .tf-dot {
   width: 6px;
   height: 6px;

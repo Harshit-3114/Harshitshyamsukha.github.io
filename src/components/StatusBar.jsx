@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
 
 /**
- * THE STATUS BAR — an application instrument strip.
+ * THE STATUS BAR: an application instrument strip.
  *
  * Not decoration: every field on it is live. The clock is the
  * visitor's own clock, the mood is what the ambience engine resolved
@@ -40,7 +40,7 @@ function useClock() {
  * All of it is measured, none of it is decorative.
  */
 function useTelemetry() {
-  const [t, setT] = useState({ fps: 0, heap: null, ttfb: null, nodes: 0 });
+  const [t, setT] = useState({ fps: 0, heap: null, ttfb: null, nodes: 0, progress: 0 });
 
   useEffect(() => {
     let frames = 0;
@@ -52,6 +52,7 @@ function useTelemetry() {
       const now = performance.now();
       if (now - last >= 500) {
         const nav = performance.getEntriesByType('navigation')[0];
+        const max = document.documentElement.scrollHeight - window.innerHeight;
         setT({
           fps: Math.round((frames * 1000) / (now - last)),
           heap: performance.memory?.usedJSHeapSize
@@ -59,6 +60,7 @@ function useTelemetry() {
             : null,
           ttfb: nav ? Math.round(nav.responseStart) : null,
           nodes: document.getElementsByTagName('*').length,
+          progress: max > 0 ? Math.min(1, window.scrollY / max) : 0,
         });
         frames = 0;
         last = now;
@@ -75,21 +77,7 @@ function useTelemetry() {
 export default function StatusBar({ ambience, gh, build = '5a974cf' }) {
   const now = useClock();
   const tel = useTelemetry();
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
+  const progress = tel.progress || 0;
 
   const clock = now.toLocaleTimeString([], { hour12: false });
   const wx = WEATHER_ICON[ambience.weatherId] || 'sun';
@@ -97,7 +85,7 @@ export default function StatusBar({ ambience, gh, build = '5a974cf' }) {
 
   return (
     <div className="status-bar" role="status" aria-live="off">
-      <div className="sb-progress" style={{ transform: `scaleX(${progress})` }} />
+      <div className="sb-progress" />
       <div className="sb-inner">
         <span className="sb-mark" title="Harshit Shyamsukha">
           <span className="sb-glyph">◈</span>

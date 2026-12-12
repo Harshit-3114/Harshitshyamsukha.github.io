@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
  *
  * It is a small, honest signal: the site that talks about GitHub all
  * day should be willing to say when GitHub is having a bad time. When
- * GitHub degrades, the repository constellation dims — the graph is
+ * GitHub degrades, the repository constellation dims, the graph is
  * literally powered by the API, so it should look that way.
  */
 

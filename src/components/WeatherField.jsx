@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * THE WEATHER FIELD — the air, rendered.
+ * THE WEATHER FIELD: the air, rendered.
  *
  * The ambience engine decides the LIGHT; this decides what is moving
  * through it. Each kind gets the treatment it deserves rather than a
@@ -262,7 +262,7 @@ export default function WeatherField({ kind = 'clear', onLightning }) {
       last = t;
       frameCount++;
 
-      /* the palette can change under us — the Void flips it */
+      /* the palette can change under us, the Void flips it */
       if (frameCount % 30 === 0) pal = readPalette();
 
       ctx.clearRect(0, 0, w, h);
@@ -311,7 +311,7 @@ export default function WeatherField({ kind = 'clear', onLightning }) {
 
       /* ---------- the sky ---------- */
       if (clouds.length) {
-        /* the ceiling — an overcast sky is not just a few blobs, it is
+        /* the ceiling, an overcast sky is not just a few blobs, it is
            a lid. This is the part that makes it read as weather. */
         const lid = ctx.createLinearGradient(0, 0, 0, h * 0.75);
         lid.addColorStop(0, `rgba(${pal.cloud}, ${kind === 'storm' ? 0.3 : kind === 'drizzle' ? 0.12 : 0.2})`);

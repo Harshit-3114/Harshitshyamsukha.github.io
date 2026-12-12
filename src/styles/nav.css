@@ -1,5 +1,5 @@
 /* ============================================================
-   FLUID ISLAND NAV — floating glass pill, detached from the top
+   FLUID ISLAND NAV: floating glass pill, detached from the top
    ============================================================ */
 
 .nav-island {
@@ -174,7 +174,7 @@
 }
 
 /* ============================================================
-   HAMBURGER MORPH — 2 bars that rotate into a perfect X
+   HAMBURGER MORPH: 2 bars that rotate into a perfect X
    ============================================================ */
 .nav-burger {
   display: none;
@@ -212,7 +212,7 @@
 }
 
 /* ============================================================
-   MODAL EXPANSION — full-bleed glass sheet
+   MODAL EXPANSION: full-bleed glass sheet
    ============================================================ */
 .nav-overlay {
   position: fixed;
@@ -221,7 +221,7 @@
   display: flex;
   flex-direction: column;
   /* `margin: auto` on the child centres it when there is room and
-     falls back to the top when it overflows — `justify-content:
+     falls back to the top when it overflows, `justify-content:
      center` clips the first link off the top in that case. */
   justify-content: flex-start;
   /* clear the floating nav pill, which is ~56px tall plus the
@@ -251,7 +251,7 @@
   gap: var(--sp-2);
 }
 
-/* staggered mask reveal — each link rises out of an invisible box */
+/* staggered mask reveal, each link rises out of an invisible box */
 .overlay-link {
   display: flex;
   align-items: baseline;
@@ -377,7 +377,7 @@
 }
 
 /* ============================================================
-   HOVER — gated behind pointer capability.
+   HOVER: gated behind pointer capability.
    Touch devices fake :hover and leave it stuck after a tap,
    so every hover-only style must be capability-gated.
    ============================================================ */

@@ -31,10 +31,10 @@ export const COMMANDS = [
   { name: 'projects', args: '[filter]', desc: 'list the projects' },
   { name: 'repos', args: '', desc: 'list the live GitHub repositories' },
   { name: 'git', args: 'log', desc: 'the commit history of this site' },
-  { name: 'weather', args: '[phrase]', desc: 'change the weather — try "thor"' },
-  { name: 'sun', args: '[hour]', desc: 'move the sun — try "sun 17"' },
+  { name: 'weather', args: '[phrase]', desc: 'change the weather: try "thor"' },
+  { name: 'sun', args: '[hour]', desc: 'move the sun: try "sun 17"' },
   { name: 'theme', args: '[void|light]', desc: 'switch themes' },
-  { name: 'transform', args: '[preset|prompt]', desc: 'restyle the site — try "transform dense"' },
+  { name: 'transform', args: '[preset|prompt]', desc: 'restyle the site: try "transform dense"' },
   { name: 'sound', args: '[on|off]', desc: 'switch the interface sound' },
   { name: 'status', args: '', desc: 'the current vibe' },
   { name: 'history', args: '', desc: 'what you have typed' },
@@ -197,14 +197,14 @@ export function runShell(input, ctx) {
       shown.forEach((p) => {
         lines.push(out('out', `  ${p.title.padEnd(34, ' ')} ${(p.stack || []).slice(0, 3).join(' · ')}`));
       });
-      lines.push(out('dim', `  ${shown.length} of ${list.length} — cd projects/ to read one`));
+      lines.push(out('dim', `  ${shown.length} of ${list.length}: cd projects/ to read one`));
       break;
     }
 
     case 'repos': {
       if (!ctx.repos?.length) { lines.push(out('dim', '  the repository index is still loading')); break; }
       ctx.repos.forEach((r) => {
-        lines.push(out('out', `  ${String(r.name).padEnd(28, ' ')} ${String(r.language || '—').padEnd(14, ' ')} ★${r.stars}`));
+        lines.push(out('out', `  ${String(r.name).padEnd(28, ' ')} ${String(r.language || '-').padEnd(14, ' ')} ★${r.stars}`));
       });
       break;
     }
@@ -225,7 +225,7 @@ export function runShell(input, ctx) {
     /* ---------------- the site ---------------- */
     case 'weather': {
       if (!rest) {
-        lines.push(out('out', `  now     ${ctx.ambience.name} — ${ctx.ambience.weather}, ${ctx.ambience.timeLabel}`));
+        lines.push(out('out', `  now     ${ctx.ambience.name}, ${ctx.ambience.weather}, ${ctx.ambience.timeLabel}`));
         lines.push(out('dim', '  try `weather thor`, `weather let it rain`, `weather auto`'));
         break;
       }
@@ -251,8 +251,8 @@ export function runShell(input, ctx) {
         lines.push(out('out', `  hour       ${formatHour(ctx.ambience.hour ?? 12)}`));
         lines.push(out('out', `  light      ${ctx.ambience.timeLabel}`));
         lines.push(out('out', `  sun        ${s.isDay ? 'up' : 'down'} · ${Math.round(s.elevation ?? 0)}° elevation`));
-        lines.push(out('out', `  daylight   ${s.sunrise ? `${formatHour(s.sunrise)} → ${formatHour(s.sunset)}` : '—'}`));
-        lines.push(out('out', `  shadows    ${s.length ? `${s.length.toFixed(2)}× long, ${s.shadowX > 0.02 ? 'to the right' : s.shadowX < -0.02 ? 'to the left' : 'straight down'}` : '—'}`));
+        lines.push(out('out', `  daylight   ${s.sunrise ? `${formatHour(s.sunrise)} → ${formatHour(s.sunset)}` : '-'}`));
+        lines.push(out('out', `  shadows    ${s.length ? `${s.length.toFixed(2)}× long, ${s.shadowX > 0.02 ? 'to the right' : s.shadowX < -0.02 ? 'to the left' : 'straight down'}` : '-'}`));
         lines.push(out('dim', '  try `sun 17` to move it'));
         break;
       }
@@ -293,7 +293,7 @@ export function runShell(input, ctx) {
       const preset = PRESETS.find((p) => p.id === rest.toLowerCase());
       if (preset) {
         ctx.onTransform?.({ kind: 'preset', id: preset.id });
-        lines.push(out('ok', `  ✓ the site becomes ${preset.label} — ${preset.hint}`));
+        lines.push(out('ok', `  ✓ the site becomes ${preset.label}: ${preset.hint}`));
         break;
       }
       ctx.onTransform?.({ kind: 'text', text: rest });
@@ -376,14 +376,14 @@ export function runShell(input, ctx) {
       lines.push(out('err', '  lsblk: no block devices. it is all weather.'));
       break;
     case 'fortune':
-      lines.push(out('out', `  ${Math.random() < 0.5 ? 'A journey of a thousand miles begins with a single commit.' : 'Ship it, then fix it in production — that is the job.'}`));
+      lines.push(out('out', `  ${Math.random() < 0.5 ? 'A journey of a thousand miles begins with a single commit.' : 'Ship it, then fix it in production, that is the job.'}`));
       break;
     case 'echo':
       lines.push(out('out', `  ${rest}`));
       break;
 
     default: {
-      /* not a command — maybe it is a weather phrase, which may be
+      /* not a command, maybe it is a weather phrase, which may be
          several words long ("let it rain") */
       const cmd2 = parseCommand(raw);
       if (cmd2) {

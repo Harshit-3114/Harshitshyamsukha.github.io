@@ -9,7 +9,7 @@ import React, { useEffect, useRef, useState } from 'react';
  *
  * It is a compass rose for a person. The lit arc is the sun's path
  * across the day; the needle is where the sun is right now; the
- * waveform underneath is the weather — flat and slow under overcast,
+ * waveform underneath is the weather, flat and slow under overcast,
  * jagged under a storm.
  *
  * Nothing about it is random at rest: the same hour and the same

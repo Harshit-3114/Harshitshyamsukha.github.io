@@ -70,7 +70,7 @@ export default function TransformPanel({
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder={'describe a look — "like a 1980s mainframe"'}
+            placeholder={'describe a look: "like a 1980s mainframe"'}
             aria-label="Describe the style you want"
           />
           <button type="button" className="tf-go" onClick={() => runPrompt(text)} disabled={neuralLoading || !text.trim()}>
@@ -125,7 +125,7 @@ export default function TransformPanel({
             step="0.01"
             value={focus}
             onChange={(e) => setFocus(Number(e.target.value))}
-            aria-label="Attention focus — higher concentrates the intent on fewer elements"
+            aria-label="Attention focus: higher concentrates the intent on fewer elements"
           />
           <span className="tf-axis-val">{focus.toFixed(2)}</span>
         </div>
@@ -146,7 +146,7 @@ export default function TransformPanel({
         <div className="tf-neural">
           {neuralReady ? (
             <p className="tf-note">
-              the encoder is loaded — your sentence is read by a real transformer
+              the encoder is loaded, your sentence is read by a real transformer
               running on this machine. <b>nothing leaves the browser.</b>
             </p>
           ) : (

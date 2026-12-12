@@ -1,5 +1,5 @@
 /* ============================================================
-   MOTION — spring physics, scroll interpolation, easter eggs
+   MOTION: spring physics, scroll interpolation, easter eggs
    ============================================================ */
 
 @keyframes fadeIn {
@@ -112,7 +112,7 @@
 }
 
 /* ------------------------------------------------------------
-   SCROLL REVEAL — heavy fade-up with blur
+   SCROLL REVEAL: heavy fade-up with blur
    ------------------------------------------------------------ */
 .reveal {
   opacity: 0;
@@ -164,7 +164,7 @@
 
 /* ------------------------------------------------------------
    REDUCED MOTION
-   Reduced motion does not mean no feedback — it means a gentler,
+   Reduced motion does not mean no feedback, it means a gentler,
    non-vestibular equivalent. Slides and springs become short
    opacity cross-fades; colour and opacity changes that aid
    comprehension stay.
@@ -177,7 +177,7 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
-  /* movement off; comprehension fades stay — short and opacity-only */
+  /* movement off; comprehension fades stay, short and opacity-only */
   .cp-overlay,
   .cp-panel,
   .tf-panel,
@@ -210,7 +210,7 @@
     clip-path: none;
   }
   /* the card must not chase the pointer for someone who asked for
-     less motion — it still lifts, it just does not tilt */
+     less motion, it still lifts, it just does not tilt */
   .pin-card {
     transform: none !important;
   }
@@ -951,7 +951,7 @@
 }
 
 /* ============================================================
-   HOVER — gated behind pointer capability.
+   HOVER: gated behind pointer capability.
    Touch devices fake :hover and leave it stuck after a tap,
    so every hover-only style must be capability-gated.
    ============================================================ */

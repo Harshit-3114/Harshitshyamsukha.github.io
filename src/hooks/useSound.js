@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
- * UI SOUND — synthesized, not sampled.
+ * UI SOUND: synthesized, not sampled.
  *
  * Every cue is a few oscillators and a noise buffer. No asset files,
  * no network, no megabytes. The point is not decoration: a portfolio
  * is an interface, and interfaces make noise when they confirm an
  * action.
  *
- * There is also a WEATHER BED — a continuous loop of filtered noise
+ * There is also a WEATHER BED, a continuous loop of filtered noise
  * that becomes rain, wind or a low room hum depending on what the sky
  * is doing, plus THUNDER, which is a scheduled rumble whose delay
  * depends on how far away the strike was.
  *
- * Off by default and never autoplaying — a site that makes sounds
+ * Off by default and never autoplaying, a site that makes sounds
  * without being asked is a site people mute and never un-mute. The
  * state persists, and the toggle is right there in the nav.
  */
@@ -38,7 +38,7 @@ export default function useSound() {
   /* the browser's autoplay policy: an AudioContext may not start until
      the document has seen a real user gesture. Touching the API before
      that is not illegal, it just logs a warning every time and stays
-     silent — so we do not touch it. */
+     silent, so we do not touch it. */
   const gestureRef = useRef(false);
   /* what the sky is currently asking for, remembered while the context
      is still locked so the bed can start the moment it is allowed */
@@ -55,7 +55,7 @@ export default function useSound() {
   }, [enabled]);
 
   /* A context can only start from a user gesture, so it is created
-     lazily — and only once the document has actually been touched.
+     lazily, and only once the document has actually been touched.
      Returning null here is not a failure: the cue simply waits. */
   const ensure = useCallback(() => {
     if (!enabledRef.current) return null;
@@ -73,7 +73,7 @@ export default function useSound() {
     const len = Math.floor(ctx.sampleRate * seconds);
     const buf = ctx.createBuffer(1, len, ctx.sampleRate);
     const d = buf.getChannelData(0);
-    /* brown-ish noise: a running sum, scaled down — closer to real
+    /* brown-ish noise: a running sum, scaled down, closer to real
        rain than white noise is */
     let last = 0;
     for (let i = 0; i < len; i++) {
@@ -169,7 +169,7 @@ export default function useSound() {
   /* ---- the weather bed ----
      A looping noise bed, filtered into whatever the sky is doing.
      Rain is two layers: a low patter (brown noise) and a bright hiss
-     (white noise) — one alone never sounds like weather. It fades in
+     (white noise), one alone never sounds like weather. It fades in
      and out so switching weather never clicks. */
   const stopBed = useCallback(() => {
     const bed = bedRef.current;
@@ -197,7 +197,7 @@ export default function useSound() {
     if (current && current.kind === kind) return;
     if (current) stopBed();
 
-    /* the patter — brown noise, band-limited */
+    /* the patter, brown noise, band-limited */
     const brown = ctx.createBufferSource();
     brown.buffer = noiseBuffer(ctx, 3);
     brown.loop = true;
@@ -207,7 +207,7 @@ export default function useSound() {
     band.frequency.value = cfg.tone;
     band.Q.value = cfg.q;
 
-    /* the hiss — white noise, high-passed */
+    /* the hiss, white noise, high-passed */
     const white = ctx.createBufferSource();
     const wlen = Math.floor(ctx.sampleRate * 2);
     const wbuf = ctx.createBuffer(1, wlen, ctx.sampleRate);
@@ -240,7 +240,7 @@ export default function useSound() {
   }, [noiseBuffer, stopBed]);
 
   const setBed = useCallback((kind) => {
-    /* remember the request even if the context is still locked — the
+    /* remember the request even if the context is still locked, the
        first gesture will start it */
     bedKindRef.current = kind;
     const cfg = BEDS[kind] || BEDS.clear;
@@ -254,7 +254,7 @@ export default function useSound() {
      `distance` 0 = overhead, 1 = far away. The delay and the timbre
      both fall off with distance, the way they do in the world.
 
-     Real thunder ROLLS. That roll is not a filter sweep — it is
+     Real thunder ROLLS. That roll is not a filter sweep, it is
      several distinct slaps arriving at different moments because the
      sound reaches you by different paths. So it is built that way:
      a handful of decaying envelopes over brown noise, a bright crack
@@ -298,7 +298,7 @@ export default function useSound() {
     const buf = ctx.createBuffer(1, len, sr);
     const dd = buf.getChannelData(0);
 
-    /* several slaps arriving at different moments — this is the roll */
+    /* several slaps arriving at different moments, this is the roll */
     const slaps = [];
     const n = 5 + Math.floor(Math.random() * 4);
     for (let i = 0; i < n; i++) {
@@ -383,8 +383,8 @@ export default function useSound() {
     return () => events.forEach((e) => window.removeEventListener(e, handler, opts));
   }, [unlock]);
 
-  /* Turning sound on or off is always a user action — a click on the
-     nav toggle, or a command typed into the console — so it is also
+  /* Turning sound on or off is always a user action, a click on the
+     nav toggle, or a command typed into the console, so it is also
      the moment the context becomes legal to create. */
   const setEnabledSafe = useCallback((next) => {
     const v = typeof next === 'function' ? next(enabledRef.current) : !!next;

@@ -3,19 +3,19 @@ import { resolveAmbience, BAND_HOUR } from '../lib/ambience.js';
 import { sunState } from '../lib/sun.js';
 
 /**
- * AMBIENCE — the page reads the room it is in.
+ * AMBIENCE: the page reads the room it is in.
  *
  * Time of day and local weather decide the LIGHT: how warm the paper
  * is, how hard the shadows fall, what colour the sky bleeds, how much
- * grain sits on top. The chromatic identity of the site — one accent
- * per discipline — never moves. Ambience changes the weather, not the
+ * grain sits on top. The chromatic identity of the site, one accent
+ * per discipline, never moves. Ambience changes the weather, not the
  * voice.
  *
  * There are two ways in:
  *
  *   AUTO     the live forecast and the visitor's own clock
- *   OVERRIDE a phrase typed into the console — "thor", "let it
- *            rain", "wednesday" — which pins the site to a mood until
+ *   OVERRIDE a phrase typed into the console, "thor", "let it
+ *            rain", "wednesday", which pins the site to a mood until
  *            the visitor says "auto" again
  *
  * Weather comes from Open-Meteo (no key, CORS-friendly). If the
@@ -29,11 +29,11 @@ const MODE_KEY = 'ambience-mode-v1';
 const CACHE_TTL = 30 * 60 * 1000;
 
 export const AMBIENCE_MODES = [
-  { id: 'auto', label: 'Auto — follow time & weather' },
-  { id: 'day', label: 'Daylight — always noon' },
-  { id: 'night', label: 'Night — always midnight' },
-  { id: 'overcast', label: 'Overcast — flat light' },
-  { id: 'off', label: 'Off — fixed paper' },
+  { id: 'auto', label: 'Auto: follow time & weather' },
+  { id: 'day', label: 'Daylight: always noon' },
+  { id: 'night', label: 'Night: always midnight' },
+  { id: 'overcast', label: 'Overcast: flat light' },
+  { id: 'off', label: 'Off: fixed paper' },
 ];
 
 function getPosition(timeout = 6000) {
@@ -82,7 +82,7 @@ export default function useAmbience() {
   /* a phrase typed into the console pins the site to a mood */
   const [override, setOverrideState] = useState(null);
 
-  /* the sun can be moved by hand — `sun 17` */
+  /* the sun can be moved by hand, `sun 17` */
   const [hourOverride, setHourOverride] = useState(null);
 
   const [state, setState] = useState({
@@ -106,7 +106,7 @@ export default function useAmbience() {
   overrideRef.current = override;
   hourRef.current = hourOverride;
 
-  /* paint the ambience onto <html> — one place, so every component
+  /* paint the ambience onto <html>, one place, so every component
      reads the same light without prop-drilling */
   const paint = useCallback((code, temp, located) => {
     const now = new Date();
@@ -213,7 +213,7 @@ export default function useAmbience() {
     return () => { cancelled = true; };
   }, [paint]);
 
-  /* the sky changes while the tab is open — re-read the hour, and
+  /* the sky changes while the tab is open, re-read the hour, and
      re-read it the moment the tab wakes up */
   useEffect(() => {
     const tick = () => paint(codeRef.current, state.temp, state.located);

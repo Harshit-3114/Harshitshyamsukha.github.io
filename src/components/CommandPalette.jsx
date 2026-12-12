@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Icon from './Icon.jsx';
 
 /**
- * THE COMMAND PALETTE — ⌘K
+ * THE COMMAND PALETTE: ⌘K
  *
  * Everything on this site is reachable from one keystroke: every tab,
  * every project, every credential, every action. A portfolio is a
@@ -64,8 +64,8 @@ export default function CommandPalette({ onClose, commands, onRun, visible = tru
         .map((c) => ({
           c,
           /* the label always counts for the most, but a command is
-             findable by any word it is known by — the company, the
-             product, the issuer — not just its title */
+             findable by any word it is known by, the company, the
+             product, the issuer, not just its title */
           s: Math.max(
             score(query, c.label),
             score(query, c.group) * 0.4,

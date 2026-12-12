@@ -2,7 +2,7 @@ import React from 'react';
 import { GitHubChart } from './GitHub.jsx';
 
 /* ============================================================
-   VISUAL BLOCKS — inline technical engravings
+   VISUAL BLOCKS: inline technical engravings
    Palette is token-driven so they re-theme with the Void variant.
    ============================================================ */
 
