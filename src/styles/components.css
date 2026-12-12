@@ -1899,7 +1899,7 @@
   }
 
   .about-card-tag:hover {
-    background: var(--tone, var(--c-magenta));
+    background: color-mix(in srgb, var(--tone, var(--c-magenta)) 86%, #16130f);
     color: var(--tone-on, #fff);
     border-color: var(--tone, var(--c-magenta));
     transform: translateY(-1px);
