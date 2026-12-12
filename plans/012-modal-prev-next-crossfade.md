@@ -1,6 +1,6 @@
 # 012 — Dossier prev/next crossfades instead of teleporting
 
-- **Status**: TODO
+- **Status**: DONE (b22b3ba) — with one executor deviation, verified necessary: plan's literal `key={navCount}` on both columns corrupts reconciliation (duplicate keys keep stale node); shipped `left-${navCount}`/`right-${navCount}`. Verified in Chrome: first open has no swap class; Next remounts single columns with modalSwapIn 200ms and scrollTop reset to 0.
 - **Commit**: 9c93707
 - **Severity**: MEDIUM
 - **Category**: 8. Missed opportunities (additive)

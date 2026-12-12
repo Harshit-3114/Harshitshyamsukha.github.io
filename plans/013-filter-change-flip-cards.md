@@ -1,6 +1,6 @@
 # 013 — Cards glide to their new positions when the filter changes (FLIP)
 
-- **Status**: TODO
+- **Status**: DONE (b22b3ba) — captureFlip wired at all four setFilterTab sites; verified in Chrome: 13 surviving cells inverted (sample translate(787px, 2795px)) on Work→AI, settle with no inline residue.
 - **Commit**: 9c93707
 - **Severity**: MEDIUM
 - **Category**: 8. Missed opportunities (additive)

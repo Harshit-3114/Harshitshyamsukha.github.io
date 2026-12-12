@@ -15,12 +15,13 @@ should be able to run each one verbatim.
 | 005 | Mobile menu links land in under 650ms and aren't clickable while invisible | MEDIUM | Easing & duration | DONE (+JS live-gating amendment) |
 | 006 | Scroll reveal settles in 560ms, not 1.35s | MEDIUM | Easing & duration | DONE |
 | 007 | Hover springs on the way in, snaps back on the way out; press travels | LOW | Interruptibility | DONE (+2 amendments) |
-| 008 | Console expansion: 240ms ease-out (documented width exception) | LOW | Performance | TODO |
+| 008 | Console expansion: 240ms ease-out (documented width exception) | LOW | Performance | DONE |
 | 009 | Exits use the strong ease-out token; tab pill at 220ms | LOW | Cohesion & tokens | DONE |
 | 010 | Minor surface entrances trimmed to 300ms | LOW | Easing & duration | DONE |
-| 011 | Measure per-card backdrop blur cost; trim only if it drops frames | LOW | Performance | TODO |
-| 012 | Dossier prev/next crossfades instead of teleporting | MEDIUM | Missed opportunity | TODO |
-| 013 | Cards glide to their new positions when the filter changes (FLIP) | MEDIUM | Missed opportunity | TODO |
+| 011 | Measure per-card backdrop blur cost; trim only if it drops frames | LOW | Performance | DONE — no change (measured; see plan) |
+| 012 | Dossier prev/next crossfades instead of teleporting | MEDIUM | Missed opportunity | DONE (+key-pattern amendment) |
+| 013 | Cards glide to their new positions when the filter changes (FLIP) | MEDIUM | Missed opportunity | DONE |
+| 014 | Restore unprefixed backdrop-filter in production CSS | MEDIUM | Build pipeline (found in 011) | TODO |
 
 ## Recommended execution order
 

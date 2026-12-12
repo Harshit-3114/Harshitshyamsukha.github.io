@@ -1,6 +1,6 @@
 # 008 — Console expansion: 240ms ease-out (documented width exception)
 
-- **Status**: TODO
+- **Status**: DONE (b22b3ba) — verified in Chrome: computed durations 0.24s / 0.24s / 0.36s.
 - **Commit**: 9c93707
 - **Severity**: LOW
 - **Category**: 5. Performance
