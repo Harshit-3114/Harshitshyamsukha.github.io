@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react';
+import React, { useEffect, useLayoutEffect, useState, useRef, useMemo, useCallback } from 'react';
 import emailjs from '@emailjs/browser';
 import Nav from './components/Nav.jsx';
 import Icon from './components/Icon.jsx';
@@ -64,6 +64,36 @@ export default function App() {
   const [showProjectModal, setShowProjectModal] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [filterTab, setFilterTab] = useState(initialTab);
+
+  /* FLIP: capture card positions before a filter switch, play after */
+  const flipRects = useRef(new Map());
+  const captureFlip = useCallback(() => {
+    flipRects.current.clear();
+    document.querySelectorAll('.pin-cell[data-pin-id]').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      flipRects.current.set(el.dataset.pinId, { x: r.left, y: r.top });
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!flipRects.current.size) return;
+    const rects = flipRects.current;
+    flipRects.current = new Map();
+    document.querySelectorAll('.pin-cell[data-pin-id]').forEach((el) => {
+      const prev = rects.get(el.dataset.pinId);
+      if (!prev) return;
+      const now = el.getBoundingClientRect();
+      const dx = prev.x - now.x;
+      const dy = prev.y - now.y;
+      if (!dx && !dy) return;
+      el.style.transition = 'none';
+      el.style.transform = `translate(${dx}px, ${dy}px)`;
+      requestAnimationFrame(() => {
+        el.style.transition = 'transform 280ms var(--ease-out)';
+        el.style.transform = '';
+      });
+    });
+  }, [filterTab]);
   const [selectedProcessProject, setSelectedProcessProject] = useState(null);
   const [shuffleKey, setShuffleKey] = useState(0);
 
@@ -489,12 +519,14 @@ export default function App() {
       if (voidThemeActive) {
         setVoidThemeActive(false);
         localStorage.setItem('voidThemeActive', 'false');
+        captureFlip();
         setFilterTab('about');
         localStorage.setItem('filterTab', 'about');
         window.history.replaceState(null, '', '#about');
       } else {
         setVoidThemeActive(true);
         localStorage.setItem('voidThemeActive', 'true');
+        captureFlip();
         setFilterTab('void');
         localStorage.setItem('filterTab', 'void');
         window.history.replaceState(null, '', '#void');
@@ -505,19 +537,21 @@ export default function App() {
       return;
     }
     if (key === filterTab) return;
+    captureFlip();
     setFilterTab(key);
     localStorage.setItem('filterTab', key);
     window.history.replaceState(null, '', `#${key}`);
     setShuffleKey((k) => k + 1);
     if (opts.voidPlus) { setVoidModePlus(true); markEgg('voidplus'); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [filterTab, voidThemeActive, markEgg]);
+  }, [filterTab, voidThemeActive, markEgg, captureFlip]);
 
   /* ---------------- hash sync (back/forward + shared links) ---------------- */
   useEffect(() => {
     const onHashChange = () => {
       const hash = window.location.hash.replace('#', '').trim();
       if (VALID_TABS.includes(hash) && hash !== 'void') {
+        captureFlip();
         setFilterTab(hash);
         localStorage.setItem('filterTab', hash);
         setShuffleKey((k) => k + 1);
@@ -525,7 +559,7 @@ export default function App() {
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  }, [captureFlip]);
 
   const navigate = useCallback((key) => handleTabChange(key), [handleTabChange]);
 

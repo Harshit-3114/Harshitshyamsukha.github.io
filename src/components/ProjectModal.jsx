@@ -30,6 +30,7 @@ function Block({ icon, label, children }) {
 export default function ProjectModal({ project, origin, onClose, onNav, onOpenById, onGitHubClick }) {
   const [showHint, setShowHint] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [navCount, setNavCount] = useState(0);
   const closeTimer = useRef(null);
   const shellRef = useRef(null);
 
@@ -68,6 +69,8 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
       onClose();
     }, flip.transform ? 460 : 320);
   }, [closing, onClose, origin, flip.transform]);
+
+  const handleNav = (dir) => { setNavCount((c) => c + 1); onNav(dir); };
 
   useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
 
@@ -148,7 +151,7 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
 
   return (
     <div className={`modal-overlay${closing ? ' is-closing' : ''}`} onClick={requestClose}>
-      <button className="modal-nav-btn prev" aria-label="Previous project" onClick={(e) => { e.stopPropagation(); onNav(-1); }}>
+      <button className="modal-nav-btn prev" aria-label="Previous project" onClick={(e) => { e.stopPropagation(); handleNav(-1); }}>
         <Icon name="arrowUpRight" size={18} style={{ transform: 'rotate(-90deg)' }} />
       </button>
 
@@ -162,7 +165,7 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
         ref={shellRef}
       >
         <div className="modal-inner">
-          <div className="modal-left">
+          <div key={`left-${navCount}`} className={`modal-left${navCount > 0 ? ' modal-swap' : ''}`}>
             <div className="modal-top-row">
               <CategoryPill category={project.category} />
               {project.status && (
@@ -263,7 +266,7 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
             </div>
           </div>
 
-          <div className="modal-right">
+          <div key={`right-${navCount}`} className={`modal-right${navCount > 0 ? ' modal-swap' : ''}`}>
             {project.architecture && (
               <Block icon="layers" label="Architecture">
                 <div className="comment-list">
@@ -346,7 +349,7 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
         )}
       </div>
 
-      <button className="modal-nav-btn next" aria-label="Next project" onClick={(e) => { e.stopPropagation(); onNav(1); }}>
+      <button className="modal-nav-btn next" aria-label="Next project" onClick={(e) => { e.stopPropagation(); handleNav(1); }}>
         <Icon name="arrowUpRight" size={18} style={{ transform: 'rotate(90deg)' }} />
       </button>
     </div>

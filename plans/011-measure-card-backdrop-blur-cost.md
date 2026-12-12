@@ -1,6 +1,6 @@
 # 011 — Measure per-card backdrop blur cost; trim only if it drops frames
 
-- **Status**: TODO
+- **Status**: DONE — no change, blur18 vs blur12 A/B scroll segments (n=5 each) show no measurable trim improvement; see Measurement below
 - **Commit**: 9c93707
 - **Severity**: LOW
 - **Category**: 5. Performance
@@ -47,3 +47,71 @@ On the Work tab that is ~29 simultaneous backdrop blurs painting over the animat
 - **Mechanical**: if the trim was applied — `npm run lint` (0 warnings), `npm run build` (passes), and the Work tab still shows the light-field orbs refracted through cards in a screenshot.
 - **Feel check**: after any trim, hover/scroll Work for 30s: cards still catch light on hover (specular `::after` unaffected), no visible banding where blur drops.
 - **Done when**: this plan file contains recorded before numbers and a Status of either `DONE — no change` (with evidence) or `DONE — trimmed to 12px/120%` (with before/after numbers).
+
+## Measurement
+
+Measured 2026-12-12 in the `anim-batch-c` worktree against the production build
+(`npm run build`, served from `dist/` on 127.0.0.1:4186), driven by headless
+Chrome (`--headless=new`, window 1440×900, actual `innerHeight` 804) over CDP.
+WebGL renderer reported by the page: ANGLE / Intel Iris Xe (D3D11) — a real GPU
+path, not SwiftShader. Work tab: 44 `.pin-cell` / `.pin-card-inner` elements,
+page height 7501px.
+
+Method per segment (10s scroll, steady pace: `scrollTo` stepped 140px every
+100ms, top↔bottom; 5s idle baseline for the idle run):
+
+- Frame timing from an in-page `requestAnimationFrame` timestamp log sampled
+  via CDP; dropped frames estimated as Σ(round(Δ/16.666)−1) over Δ>25ms.
+- Long tasks from an in-page `PerformanceObserver('longtask')`.
+- `Performance.getMetrics` was sampled per segment, but this Chrome build
+  exposes no `DroppedFrameCount`/`JankCount` keys (null deltas), so the rAF /
+  longtask numbers above are the recorded ones.
+- CDP `Tracing.start` was attempted three ways (legacy categories +
+  `ReportEvents`; `traceConfig.recordUntilFull`; `ReturnAsStream`). The start
+  calls were accepted but delivered **0 trace events**, and stream fetching
+  failed with `'Tracing.streamResourceContent' wasn't found`. No DevTools
+  trace-event attribution was therefore available in this environment;
+  attribution is instead from the in-page A/B below (identical scroll,
+  only the card `backdrop-filter` value changed via an injected override
+  style — no file changes during measurement).
+
+Important premise caveat: as built, this Chrome renders the cards with
+**no** backdrop blur natively. The bundled CSS keeps only
+`-webkit-backdrop-filter:blur(18px) saturate(155%)` (the unprefixed
+declaration is dropped by the CSS minifier; 5 such `-webkit-` occurrences,
+0 unprefixed), and this Chrome reports
+`CSS.supports('-webkit-backdrop-filter','blur(18px)') === false` with
+computed `backdropFilter: none` on all 44 `.pin-card-inner` elements
+(`prefers-reduced-transparency: reduce` was false, so the reduced-transparency
+override in `liquid.css` was not the cause). Each A/B variant was therefore
+forced with an injected `!important` style carrying both declarations, to
+measure the intended source values. The native (as-built, none) scroll in
+run A gave 50.6fps / 522 frames / worst interval 84ms / 0 long tasks,
+consistent with the injected-`none` segments below.
+
+Results (means over runs; 10s scroll segments, fps = frames/frame-span):
+
+| variant | runs | frames (mean, range) | fps mean | dropped est. mean | intervals >34ms mean | intervals >50ms mean | worst interval mean | long tasks |
+|---|---|---|---|---|---|---|---|---|
+| `blur(18px) saturate(155%)` (current) | 5 | 315 (295–334) | 30.6 | 304 | 49 | 8 | 90ms (max 133ms) | 0 in all 5 runs |
+| `blur(12px) saturate(120%)` (trim candidate) | 5 | 326 (264–432) | 31.6 | 293 | 55 | 9 | 90ms (max 117ms) | 1×68ms, 1×66ms, else 0 |
+| `none` (attribution control) | 3 | 517 (458–600) | 50.2 | 102 | 4 | 1 | 67ms | 0 |
+
+Idle baseline (5s, forced blur18): 236 frames over a 6.67s span (harness
+overhead included), worst interval 66ms, 1 interval >50ms, 0 long tasks —
+so most of the scroll-segment cost is scroll/damage repaint, not idle.
+
+Verdict: **no trim applied.** Backdrop blur is attributable in general
+(`none` averages ~64% more frames and ~12× fewer >34ms intervals than
+blur18), but the proposed 12px/120% trim does **not** measurably improve
+on 18px/155%: averages are within run-to-run variance, >34ms intervals are
+worse on average for the trim (55 vs 49), paired runs are inconsistent
+(trim better in one session, worse in two counterbalanced sessions), and
+the only long tasks observed (68ms, 66ms) occurred during trim runs. The
+plan's keep-criterion ("keep only if the jank measurably improves") is not
+met, and the >100ms attributable-long-task threshold for considering
+removal was not reached (worst long task anywhere: 68ms; blur18 runs: none).
+`src/styles/liquid.css` `.pin-card-inner` is unchanged (still
+`blur(18px) saturate(155%)`, both declarations; lines 333–334 in this tree).
+The minifier dropping the unprefixed `backdrop-filter` declaration is a
+separate pre-existing build-pipeline issue, out of scope for this plan.
