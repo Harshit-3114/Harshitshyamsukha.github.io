@@ -27,6 +27,7 @@ export default function ProjectCard({ pin, index, onOpen, onMouseMove, onMouseLe
           onClick={() => onOpen(pin)}
         >
           <div className="pin-card-inner">
+            <div className={`pin-media tone-${tone}`} aria-hidden="true"><img src={`/covers/${tone}.jpg`} alt="" loading="lazy" /></div>
             <div className={`pin-icon tone-${tone}`}>
               <Icon
                 name={icon}
