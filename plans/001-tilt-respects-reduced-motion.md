@@ -1,6 +1,6 @@
 # 001 — Make card tilt respect prefers-reduced-motion
 
-- **Status**: TODO
+- **Status**: DONE (134a69e) — verified in Chrome: transform none + no `--tilt-x` writes under reduced-motion emulation; specular still tracks.
 - **Commit**: 9c93707
 - **Severity**: HIGH
 - **Category**: 6. Accessibility

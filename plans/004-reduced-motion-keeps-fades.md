@@ -1,6 +1,6 @@
 # 004 — Reduced motion drops movement, keeps comprehension fades
 
-- **Status**: TODO
+- **Status**: DONE (134a69e) — verified in Chrome: palette transition-property is opacity-only at 160ms under reduced-motion emulation; reveals visible.
 - **Commit**: 9c93707
 - **Severity**: MEDIUM
 - **Category**: 6. Accessibility

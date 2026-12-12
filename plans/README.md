@@ -8,10 +8,10 @@ should be able to run each one verbatim.
 
 | # | Title | Severity | Category | Status |
 |---|---|---|---|---|
-| 001 | Make card tilt respect prefers-reduced-motion | HIGH | Accessibility | TODO |
+| 001 | Make card tilt respect prefers-reduced-motion | HIGH | Accessibility | DONE (134a69e) |
 | 002 | Command palette enters in 200ms, not 440ms | MEDIUM | Purpose & frequency | TODO |
 | 003 | Tab switches settle in 240ms with no blur pass | MEDIUM | Interruptibility | TODO |
-| 004 | Reduced motion drops movement, keeps comprehension fades | MEDIUM | Accessibility | TODO |
+| 004 | Reduced motion drops movement, keeps comprehension fades | MEDIUM | Accessibility | DONE (134a69e) |
 | 005 | Mobile menu links land in under 650ms and aren't clickable while invisible | MEDIUM | Easing & duration | TODO |
 | 006 | Scroll reveal settles in 560ms, not 1.35s | MEDIUM | Easing & duration | TODO |
 | 007 | Hover springs on the way in, snaps back on the way out; press travels | LOW | Interruptibility | TODO |
