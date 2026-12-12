@@ -796,9 +796,6 @@ select:focus-visible {
   to { opacity: 1; transform: translateY(0); }
 }
 .process-content { animation: liquidFadeUp 300ms var(--ease-out) both; }
-.about-card,
-.pin-card,
-.about-panel,
 .btn,
 .tab-btn,
 .process-nav-btn,
