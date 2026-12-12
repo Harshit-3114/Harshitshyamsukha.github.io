@@ -277,15 +277,14 @@
     opacity 380ms var(--ease-out) calc(var(--i, 0) * 35ms),
     transform 380ms var(--ease-out) calc(var(--i, 0) * 35ms),
     clip-path 380ms var(--ease-out) calc(var(--i, 0) * 35ms),
-    color var(--dur-1) var(--ease-out),
-    pointer-events 0s linear calc(var(--i, 0) * 35ms + 380ms);
+    color var(--dur-1) var(--ease-out);
 }
 .overlay-link.in {
-  pointer-events: auto;
   opacity: 1;
   transform: translateY(0);
   clip-path: inset(0 0 -20% 0);
 }
+.overlay-link.live { pointer-events: auto; }
 /* on exit the links leave the way they came in */
 .nav-overlay.is-closing .overlay-link {
   pointer-events: none;
@@ -322,6 +321,7 @@
   flex-wrap: wrap;
   opacity: 0;
   transform: translateY(24px);
+  pointer-events: none;
   transition:
     opacity 380ms var(--ease-out),
     transform 380ms var(--ease-snap);
@@ -331,6 +331,7 @@
   opacity: 1;
   transform: translateY(0);
 }
+.overlay-foot.live { pointer-events: auto; }
 
 /* ============================================================
    RESPONSIVE

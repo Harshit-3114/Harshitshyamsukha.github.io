@@ -57,15 +57,26 @@ export default function Nav({
     };
   }, [open, requestClose]);
 
-  // stagger the overlay links in on open
+  // stagger the overlay links in on open; a link only becomes
+  // clickable ('live') once its own entrance has finished, so an
+  // invisible link can never be tapped mid-stagger
   useEffect(() => {
     if (!open || !overlayRef.current) return;
     const nodes = overlayRef.current.querySelectorAll('.overlay-link, .overlay-foot');
-    nodes.forEach((n) => n.classList.remove('in'));
+    nodes.forEach((n) => { n.classList.remove('in'); n.classList.remove('live'); });
     const raf = requestAnimationFrame(() => {
       nodes.forEach((n) => n.classList.add('in'));
     });
-    return () => cancelAnimationFrame(raf);
+    const timers = [];
+    overlayRef.current.querySelectorAll('.overlay-link').forEach((n, idx) => {
+      timers.push(setTimeout(() => n.classList.add('live'), idx * 35 + 380));
+    });
+    const foot = overlayRef.current.querySelector('.overlay-foot');
+    if (foot) timers.push(setTimeout(() => foot.classList.add('live'), 260 + 380));
+    return () => {
+      cancelAnimationFrame(raf);
+      timers.forEach(clearTimeout);
+    };
   }, [open]);
 
   /* magnetic tab cluster */
