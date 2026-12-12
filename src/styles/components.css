@@ -1004,7 +1004,6 @@
   z-index: 70;
   background: color-mix(in srgb, var(--c-canvas) 55%, rgba(20, 16, 12, 0.42));
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   display: flex;
   align-items: center;
   justify-content: center;

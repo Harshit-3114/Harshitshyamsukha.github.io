@@ -236,17 +236,14 @@
   .nav-pill {
     background: var(--c-surface);
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
   .nav-overlay {
     background: var(--c-canvas);
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
   .modal-overlay {
     background: color-mix(in srgb, var(--c-canvas) 92%, rgba(22, 19, 15, 0.5));
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
   .about-panel-dark {
     background: var(--c-panel);
@@ -256,7 +253,6 @@
   .loading-bar-overlay {
     background: color-mix(in srgb, var(--c-canvas) 94%, rgba(22, 19, 15, 0.5));
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 }
 
@@ -704,7 +700,6 @@
   z-index: 80;
   background: color-mix(in srgb, var(--c-canvas) 55%, rgba(20, 16, 12, 0.4));
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -115,3 +115,43 @@ removal was not reached (worst long task anywhere: 68ms; blur18 runs: none).
 `blur(18px) saturate(155%)`, both declarations; lines 333–334 in this tree).
 The minifier dropping the unprefixed `backdrop-filter` declaration is a
 separate pre-existing build-pipeline issue, out of scope for this plan.
+
+## Addendum — post-plan-014 re-measurement (2026-12-12)
+
+Plan 014 restored the unprefixed `backdrop-filter` in the production CSS
+(step 2, declaration fix only — see plan 014 / commit message for dist
+counts; LightningCSS re-adds `-webkit-backdrop-filter` for its Safari 16
+targets, so dist now carries both forms). In the same headless Chrome
+(ANGLE / Intel Iris Xe, 1440×900 window, `innerHeight` 804, Work tab
+44 `.pin-card-inner`, page height 7501px) the cards now compute
+`backdropFilter: blur(18px) saturate(1.55)` natively — no injected
+override needed — and `CSS.supports('backdrop-filter','blur(18px)')`
+is `true`.
+
+Re-ran this plan's scroll method unchanged (production build served on
+127.0.0.1:4186, CDP-driven, 10s segments, `scrollTo` stepped 140px
+every 100ms top↔bottom, rAF log + `PerformanceObserver('longtask')`,
+`screenshot before sampling`):
+
+| variant (native, this session) | runs | frames (mean, range) | fps mean | dropped est. mean | intervals >34ms mean | intervals >50ms mean | worst interval mean | long tasks |
+|---|---|---|---|---|---|---|---|---|
+| `blur(18px) saturate(155%)` (now native) | 5 | 261.8 (222–298) | 26.3 | 337.4 | 96.6 | 48.8 | 96.8ms (max 167ms) | 0 in all 5 runs |
+
+A second, interleaved A/B pass in the same harness (3 runs each,
+palindromic order, injected `!important` overrides only to set the
+variant; computed values verified per run) gave: native 18px —
+325.3 frames (278–371), 32.6fps, dropped 274.3, >34ms 53, >50ms 21,
+worst 78ms, 0 long tasks; trim 12px/120% — 359.3 frames (263–414),
+36.0fps, dropped 240.7, >34ms 39.7, >50ms 18.3, worst 78ms, 0 long
+tasks; `none` control — 377.3 frames (320–478), 37.7fps. Adjacent
+pairs were inconsistent (e.g. run 1 native 27.9fps vs run 2 trim
+26.3fps) and fps trended upward over the session regardless of
+variant, so the trim shows no consistent paired improvement —
+mirroring the original verdict above.
+
+Verdict unchanged: **no trim applied.** No long task >50ms occurred
+in any of the 14 post-fix segments, and native fps (26.3 in the first
+pass, 32.6 in the A/B pass) brackets this plan's original blur18
+baseline of 30.6fps — no fps collapse attributable to the restored
+real blur. `.pin-card-inner` remains `blur(18px) saturate(155%)`
+(authored unprefixed-only after plan 014; both forms present in dist).
