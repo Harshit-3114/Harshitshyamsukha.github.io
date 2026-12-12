@@ -902,11 +902,13 @@
 }
 .contact-wrap {
   width: 100%;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--r-shell);
 }
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--sp-5);
 }
 .form-row {
   display: grid;
@@ -947,6 +949,12 @@
 .form-field textarea {
   min-height: 118px;
   resize: vertical;
+}
+.void-theme .form-field input,
+.void-theme .form-field select,
+.void-theme .form-field textarea {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
 }
 .form-field input::placeholder,
 .form-field textarea::placeholder {
