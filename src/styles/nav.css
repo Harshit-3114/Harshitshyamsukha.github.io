@@ -274,17 +274,11 @@
   clip-path: inset(0 0 100% 0);
   pointer-events: none;
   transition:
-    opacity 380ms var(--ease-out),
-    transform 380ms var(--ease-out),
-    clip-path 380ms var(--ease-out),
+    opacity 380ms var(--ease-out) calc(var(--i, 0) * 35ms),
+    transform 380ms var(--ease-out) calc(var(--i, 0) * 35ms),
+    clip-path 380ms var(--ease-out) calc(var(--i, 0) * 35ms),
     color var(--dur-1) var(--ease-out),
     pointer-events 0s linear calc(var(--i, 0) * 35ms + 380ms);
-  transition-delay:
-    calc(var(--i, 0) * 35ms),
-    calc(var(--i, 0) * 35ms),
-    calc(var(--i, 0) * 35ms),
-    0ms,
-    0ms;
 }
 .overlay-link.in {
   pointer-events: auto;

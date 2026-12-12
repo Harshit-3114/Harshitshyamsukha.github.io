@@ -818,6 +818,7 @@ select:focus-visible {
     border-color: rgba(255, 255, 255, 0.88);
     box-shadow: var(--glass-shadow-lift), var(--glass-specular);
     transition:
+      transform 160ms var(--ease-out),
       box-shadow 440ms var(--spring-ui),
       border-color 240ms var(--ease-out),
       background 380ms var(--ease-out);
@@ -837,6 +838,7 @@ select:focus-visible {
       box-shadow 440ms var(--spring-ui),
       border-color 220ms var(--ease-out);
   }
+  .about-card:active { transition: transform 160ms var(--ease-out); }
   .about-panel:hover {
     transform: translateY(-3px);
     box-shadow: var(--glass-shadow-lift), var(--glass-specular);
