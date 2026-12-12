@@ -1,6 +1,6 @@
 # 014 — Restore unprefixed backdrop-filter in production CSS
 
-- **Status**: TODO (discovered during plan 011 execution, 2026-12-12)
+- **Status**: DONE (f34c9da) — step 2 declaration fix: removed authored `-webkit-` duplicates; LightningCSS then emits both forms (dist: 33 prefixed + 34 bare, 30 authored). Verified in Chrome: pin-card-inner `blur(18px) saturate(1.55)`, cp-panel `blur(28px)…`, reduced-transparency fallback engages. Plan 011 re-measured with real blur: no long tasks, trim not applied (addendum in 011).
 - **Commit**: b22b3ba
 - **Severity**: MEDIUM
 - **Category**: Build pipeline (found via 5. Performance measurement in plan 011)

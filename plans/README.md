@@ -21,7 +21,7 @@ should be able to run each one verbatim.
 | 011 | Measure per-card backdrop blur cost; trim only if it drops frames | LOW | Performance | DONE — no change (measured; see plan) |
 | 012 | Dossier prev/next crossfades instead of teleporting | MEDIUM | Missed opportunity | DONE (+key-pattern amendment) |
 | 013 | Cards glide to their new positions when the filter changes (FLIP) | MEDIUM | Missed opportunity | DONE |
-| 014 | Restore unprefixed backdrop-filter in production CSS | MEDIUM | Build pipeline (found in 011) | TODO |
+| 014 | Restore unprefixed backdrop-filter in production CSS | MEDIUM | Build pipeline (found in 011) | DONE (f34c9da) |
 
 ## Recommended execution order
 
