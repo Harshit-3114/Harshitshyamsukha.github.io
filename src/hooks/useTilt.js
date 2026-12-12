@@ -90,6 +90,13 @@ export function useTilt({ max = 7 } = {}) {
     s.lastT = now;
 
     write(el, rx, ry, -3);
+
+    /* The glass catches the light where the pointer is. These are
+       unregistered custom properties on purpose: they inherit into
+       the card's specular layer, but they never animate on their
+       own, so the highlight tracks 1:1 with the pointer. */
+    el.style.setProperty('--glass-x', `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty('--glass-y', `${(py * 100).toFixed(1)}%`);
   }, [ensure, write, max]);
 
   /* ---- leave: spring back to rest, carrying the pointer's velocity ---- */

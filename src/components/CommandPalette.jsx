@@ -46,7 +46,7 @@ function score(query, target) {
   return s - target.length * 0.15;
 }
 
-export default function CommandPalette({ onClose, commands, onRun }) {
+export default function CommandPalette({ onClose, commands, onRun, visible = true }) {
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
   const inputRef = useRef(null);
@@ -129,7 +129,7 @@ export default function CommandPalette({ onClose, commands, onRun }) {
   }, [active, results]);
 
   return (
-    <div className="cp-overlay" onClick={onClose}>
+    <div className={`cp-overlay${visible ? ' is-visible' : ''}`} onClick={onClose}>
       <div
         className="cp-panel"
         role="dialog"

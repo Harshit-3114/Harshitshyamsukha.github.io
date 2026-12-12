@@ -3,6 +3,7 @@ import Icon from './Icon.jsx';
 import { runShell, complete } from '../lib/shell.js';
 import { buildVfs } from '../lib/vfs.js';
 import { formatHour } from '../lib/sun.js';
+import usePresence from '../hooks/usePresence.js';
 
 /**
  * THE CONSOLE
@@ -47,6 +48,7 @@ export default function Console({
   const [commits, setCommits] = useState([]);
   const inputRef = useRef(null);
   const bodyRef = useRef(null);
+  const bodyPresence = usePresence(open, 260);
 
   /* ---- the live GitHub readout, and the shell's data ---- */
   useEffect(() => {
@@ -250,8 +252,8 @@ export default function Console({
         <span className="rt-chevron"><Icon name="arrowUp" size={11} style={{ transform: open ? 'rotate(180deg)' : 'none' }} /></span>
       </button>
 
-      {open && (
-        <div className="console-body" ref={bodyRef}>
+      {bodyPresence.mounted && (
+        <div className={`console-body${bodyPresence.visible ? ' is-visible' : ''}`} ref={bodyRef}>
           {rendered.map((l, i) => (
             <div key={i} className={`rt-line rt-${l.kind}`}>
               {l.shown}

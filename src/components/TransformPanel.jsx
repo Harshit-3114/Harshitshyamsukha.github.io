@@ -15,6 +15,7 @@ import { PRESETS } from '../lib/transform.js';
 const fmt = (v) => (v > 0 ? `+${v.toFixed(2)}` : v.toFixed(2));
 
 export default function TransformPanel({
+  visible = true,
   active,
   readout,
   source,
@@ -52,7 +53,7 @@ export default function TransformPanel({
   else if (source?.kind === 'miss') sourceLine = 'no style signal found';
 
   return (
-    <aside className="tf-panel" role="dialog" aria-label="The transformer">
+    <aside className={`tf-panel${visible ? ' is-visible' : ''}`} role="dialog" aria-label="The transformer">
       <div className="tf-panel-hdr">
         <span className={`tf-dot${active ? ' is-on' : ''}`} aria-hidden="true" />
         <span className="rt-title">transformer</span>

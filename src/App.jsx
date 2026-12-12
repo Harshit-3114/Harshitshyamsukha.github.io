@@ -18,6 +18,7 @@ import useAmbience, { AMBIENCE_MODES } from './hooks/useAmbience.js';
 import useSound from './hooks/useSound.js';
 import useGitHubStatus from './hooks/useGitHubStatus.js';
 import useTransformer from './hooks/useTransformer.js';
+import usePresence from './hooks/usePresence.js';
 import { getKonamiRuns, bumpKonamiRuns } from './lib/konami.js';
 import { ALL_PINS, KNOWLEDGE, CORE_PROJECTS, PROCESS_DATA, PROFILE, TABS } from './data/portfolio.js';
 
@@ -77,6 +78,9 @@ export default function App() {
   const sound = useSound();
   const ghStatus = useGitHubStatus();
   const transformer = useTransformer({ tab: filterTab });
+  /* floating surfaces stay mounted for their exit animation */
+  const palettePresence = usePresence(paletteOpen, 280);
+  const transformPresence = usePresence(transformOpen, 340);
 
   const { mode: ambienceMode, setMode: setAmbienceMode, setOverride: setAmbienceOverride, setHour: setAmbienceHour } = ambience;
   const { enabled: soundEnabled, toggle: toggleSound, setEnabled: setSoundEnabled } = sound;
@@ -758,6 +762,11 @@ export default function App() {
       <PrintCV />
       <div className={`layout${konamiTriggered ? ' konami-' + konamiPhase : ''}${voidThemeActive ? ' void-theme' : ''}${rainbowMode ? ' rainbow-mode' : ''}${voidModePlus ? ' void-plus' : ''}`}>
         <div className="morph-canvas" />
+        <div className="liquid-atmosphere" aria-hidden="true">
+          <span className="lg-orb lg-orb-a" />
+          <span className="lg-orb lg-orb-b" />
+          <span className="lg-orb lg-orb-c" />
+        </div>
         <div className="grain-canvas" />
         <WeatherField kind={ambience.weatherId || 'clear'} onLightning={lightning} />
 
@@ -863,8 +872,9 @@ export default function App() {
           onToggle={() => setConsoleOpen((v) => !v)}
           onRickroll={consoleRickroll}
         />
-        {transformOpen && (
+        {transformPresence.mounted && (
           <TransformPanel
+            visible={transformPresence.visible}
             active={transformer.active}
             readout={transformer.readout}
             source={transformer.source}
@@ -886,13 +896,11 @@ export default function App() {
         )}
         <StatusBar ambience={ambience} gh={ghStatus} />
 
-        {!chatOpen && (
-          <div className="chat-toggle-wrap">
-            <button className="chat-toggle" onClick={() => setChatOpen(true)} title="Ask AI Assistant" aria-label="Ask AI Assistant">
-              <Icon name="sparkle2" size={22} />
-            </button>
-          </div>
-        )}
+        <div className={`chat-toggle-wrap${!chatOpen ? ' is-visible' : ''}`} aria-hidden={chatOpen}>
+          <button className="chat-toggle" onClick={() => setChatOpen(true)} title="Ask AI Assistant" aria-label="Ask AI Assistant" tabIndex={chatOpen ? -1 : 0}>
+            <Icon name="sparkle2" size={22} />
+          </button>
+        </div>
 
         <div id="chat-bubble" className={chatOpen ? 'open' : ''}>
           <div className="chat-inner">
@@ -927,11 +935,16 @@ export default function App() {
           </div>
         </div>
 
-        {showTopBtn && (
-          <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} title="Back to Top" aria-label="Back to top">
-            <Icon name="arrowUp" size={17} />
-          </button>
-        )}
+        <button
+          className={`back-to-top${showTopBtn ? ' is-visible' : ''}`}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          title="Back to Top"
+          aria-label="Back to top"
+          aria-hidden={!showTopBtn}
+          tabIndex={showTopBtn ? 0 : -1}
+        >
+          <Icon name="arrowUp" size={17} />
+        </button>
 
         {showProjectModal && selectedProject && (
           <ProjectModal
@@ -961,8 +974,9 @@ export default function App() {
         />
       )}
 
-      {paletteOpen && (
+      {palettePresence.mounted && (
         <CommandPalette
+          visible={palettePresence.visible}
           onClose={() => setPaletteOpen(false)}
           commands={commands}
           onRun={runCommand}
