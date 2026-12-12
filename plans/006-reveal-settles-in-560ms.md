@@ -1,6 +1,6 @@
 # 006 — Scroll reveal settles in 560ms, not 1.35s
 
-- **Status**: TODO
+- **Status**: DONE (36d636c) — verified: reveal transitions compute 560ms ×3, delay step 45ms.
 - **Commit**: 9c93707
 - **Severity**: MEDIUM
 - **Category**: 2. Easing & duration

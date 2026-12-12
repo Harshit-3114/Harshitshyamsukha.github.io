@@ -1,6 +1,6 @@
 # 005 — Mobile menu links land in under 650ms and aren't clickable while invisible
 
-- **Status**: TODO
+- **Status**: DONE (36d636c + amendment b53c97e) — review found Blink ignores delay on discrete pointer-events transitions (minimal repro confirmed), so 'live' gating moved to JS timers in Nav.jsx (link i at i*35+380ms, foot 640ms). Verified in Chrome: pe none at ~180ms → auto by ~980ms.
 - **Commit**: 9c93707
 - **Severity**: MEDIUM
 - **Category**: 2. Easing & duration; 4. Interruptibility

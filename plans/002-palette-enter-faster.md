@@ -1,6 +1,6 @@
 # 002 — Command palette enters in 200ms, not 440ms
 
-- **Status**: TODO
+- **Status**: DONE (36d636c) — verified in Chrome: panel transitions transform 200ms / opacity 140ms.
 - **Commit**: 9c93707
 - **Severity**: MEDIUM
 - **Category**: 1. Purpose & frequency; 2. Easing & duration

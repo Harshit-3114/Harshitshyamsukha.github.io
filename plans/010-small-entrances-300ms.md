@@ -1,6 +1,6 @@
 # 010 — Minor surface entrances trimmed to 300ms
 
-- **Status**: TODO
+- **Status**: DONE (36d636c) — all three call sites at 300ms, curves unchanged.
 - **Commit**: 9c93707
 - **Severity**: LOW
 - **Category**: 2. Easing & duration

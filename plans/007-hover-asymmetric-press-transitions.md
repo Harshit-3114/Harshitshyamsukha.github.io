@@ -1,6 +1,6 @@
 # 007 — Hover springs on the way in, snaps back on the way out; press travels
 
-- **Status**: TODO
+- **Status**: DONE (36d636c + amendments 1c5c688, 4a45c50) — grouped 260ms rule trimmed of the three card classes so base durations resolve as planned; transform added to .pin-card:hover transition + .about-card:active 160ms so press travels while hovered. Verified rest/hover computed durations.
 - **Commit**: 9c93707
 - **Severity**: MEDIUM
 - **Category**: 4. Interruptibility (asymmetric timing); 1. Purpose & frequency

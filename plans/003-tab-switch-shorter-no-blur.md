@@ -1,6 +1,6 @@
 # 003 — Tab switches settle in 240ms with no blur pass
 
-- **Status**: TODO
+- **Status**: DONE (36d636c) — verified: liquidTabIn at 240ms, no filter stops, tabFade deleted (grep clean).
 - **Commit**: 9c93707
 - **Severity**: MEDIUM
 - **Category**: 4. Interruptibility; 2. Easing & duration; 5. Performance

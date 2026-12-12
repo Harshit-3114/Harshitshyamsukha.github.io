@@ -9,15 +9,15 @@ should be able to run each one verbatim.
 | # | Title | Severity | Category | Status |
 |---|---|---|---|---|
 | 001 | Make card tilt respect prefers-reduced-motion | HIGH | Accessibility | DONE (134a69e) |
-| 002 | Command palette enters in 200ms, not 440ms | MEDIUM | Purpose & frequency | TODO |
-| 003 | Tab switches settle in 240ms with no blur pass | MEDIUM | Interruptibility | TODO |
+| 002 | Command palette enters in 200ms, not 440ms | MEDIUM | Purpose & frequency | DONE |
+| 003 | Tab switches settle in 240ms with no blur pass | MEDIUM | Interruptibility | DONE |
 | 004 | Reduced motion drops movement, keeps comprehension fades | MEDIUM | Accessibility | DONE (134a69e) |
-| 005 | Mobile menu links land in under 650ms and aren't clickable while invisible | MEDIUM | Easing & duration | TODO |
-| 006 | Scroll reveal settles in 560ms, not 1.35s | MEDIUM | Easing & duration | TODO |
-| 007 | Hover springs on the way in, snaps back on the way out; press travels | LOW | Interruptibility | TODO |
+| 005 | Mobile menu links land in under 650ms and aren't clickable while invisible | MEDIUM | Easing & duration | DONE (+JS live-gating amendment) |
+| 006 | Scroll reveal settles in 560ms, not 1.35s | MEDIUM | Easing & duration | DONE |
+| 007 | Hover springs on the way in, snaps back on the way out; press travels | LOW | Interruptibility | DONE (+2 amendments) |
 | 008 | Console expansion: 240ms ease-out (documented width exception) | LOW | Performance | TODO |
-| 009 | Exits use the strong ease-out token; tab pill at 220ms | LOW | Cohesion & tokens | TODO |
-| 010 | Minor surface entrances trimmed to 300ms | LOW | Easing & duration | TODO |
+| 009 | Exits use the strong ease-out token; tab pill at 220ms | LOW | Cohesion & tokens | DONE |
+| 010 | Minor surface entrances trimmed to 300ms | LOW | Easing & duration | DONE |
 | 011 | Measure per-card backdrop blur cost; trim only if it drops frames | LOW | Performance | TODO |
 | 012 | Dossier prev/next crossfades instead of teleporting | MEDIUM | Missed opportunity | TODO |
 | 013 | Cards glide to their new positions when the filter changes (FLIP) | MEDIUM | Missed opportunity | TODO |

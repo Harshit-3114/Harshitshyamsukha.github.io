@@ -1,6 +1,6 @@
 # 009 — Exits use the strong ease-out token; tab pill at 220ms
 
-- **Status**: TODO
+- **Status**: DONE (36d636c + 1c5c688) — pill 220ms; overlayOut/modal-close + closing inner fade on ease-out. Residual ease-soft only on ambient pulses (sbPulse, nowPulse) and the protected spectacle rules.
 - **Commit**: 9c93707
 - **Severity**: LOW
 - **Category**: 7. Cohesion & tokens; 2. Easing & duration
