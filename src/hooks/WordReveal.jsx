@@ -10,14 +10,15 @@ export function WordReveal({ text, className = '' }) {
   return (
     <span ref={ref} className={`word-reveal-wrap ${className}`}>
       {words.map((w, i) => (
-        <span
-          key={i}
-          className={`wr-word${visible ? ' vis' : ''}`}
-          style={{ transitionDelay: `${i * 26}ms` }}
-        >
-          {w}
+        <React.Fragment key={i}>
+          <span
+            className={`wr-word${visible ? ' vis' : ''}`}
+            style={{ transitionDelay: `${i * 26}ms` }}
+          >
+            {w}
+          </span>
           {i < words.length - 1 ? ' ' : ''}
-        </span>
+        </React.Fragment>
       ))}
     </span>
   );
