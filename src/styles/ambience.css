@@ -347,26 +347,42 @@
   gap: var(--sp-5);
   min-width: 0;
 }
-.repo-group-head {
+.repo-langbar {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  padding-bottom: var(--sp-2);
+  padding-bottom: var(--sp-3);
   border-bottom: 1px solid var(--c-line);
-  margin-bottom: var(--sp-1);
+  margin-bottom: var(--sp-2);
 }
-.repo-group-name {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 500;
+.repo-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--c-line-2);
+  background: transparent;
+  color: var(--c-ink-2);
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.repo-lang-pill:hover {
+  border-color: var(--c-ink-3);
   color: var(--c-ink);
 }
-.repo-group-count {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--c-ink-3);
+.repo-lang-pill.is-active {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-canvas);
 }
+.repo-lang-pill.is-active .const-lang-dot {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.repo-lang-count { opacity: 0.65; }
 .repo-row {
   display: flex;
   justify-content: space-between;
@@ -499,6 +515,17 @@
   font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--c-ink-2);
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.const-langbar:hover .const-lang-name { color: var(--c-ink); }
+.const-langbar.is-active .const-lang-name {
+  color: var(--c-ink);
+  font-weight: 600;
 }
 .const-lang-track {
   height: 5px;

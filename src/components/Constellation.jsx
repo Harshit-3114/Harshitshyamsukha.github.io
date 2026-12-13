@@ -41,6 +41,7 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
   const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
+  const [selLang, setSelLang] = useState(null);
 
   useEffect(() => {
     let alive = true;
@@ -85,6 +86,7 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
 
   const totalStars = useMemo(() => repos.reduce((acc, r) => acc + (r.stars || 0), 0), [repos]);
   const maxLangCount = groups.length ? groups[0].items.length : 1;
+  const activeGroup = groups.find((g) => g.lang === selLang) || groups[0] || null;
 
   const degraded = ghStatus.indicator && ghStatus.indicator !== 'none';
 
@@ -120,26 +122,34 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
               <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer">GitHub</a>.
             </p>
           )}
-          {groups.map((g) => (
-            <div className="repo-group" key={g.lang}>
-              <div className="repo-group-head">
-                <span className="const-lang-dot" style={{ background: langColor(g.lang) }} />
-                <span className="repo-group-name">{g.lang === '-' ? 'No language' : g.lang}</span>
-                <span className="repo-group-count">{g.items.length}</span>
-              </div>
-              {g.items.map((r) => (
-                <a key={r.id} className="repo-row" href={r.url} target="_blank" rel="noopener noreferrer">
-                  <span className="repo-row-main">
-                    <span className="repo-row-name">{r.name}</span>
-                    <span className="repo-row-desc">{r.desc}</span>
-                  </span>
-                  <span className="repo-row-meta">
-                    {r.stars > 0 && <span>★ {r.stars}</span>}
-                    <span>{r.pushed ? r.pushed.slice(0, 10) : ''}</span>
-                  </span>
-                </a>
+          {!loading && !failed && groups.length > 0 && (
+            <div className="repo-langbar" role="group" aria-label="Filter repositories by language">
+              {groups.map((g) => (
+                <button
+                  key={g.lang}
+                  type="button"
+                  className={`repo-lang-pill${activeGroup && g.lang === activeGroup.lang ? ' is-active' : ''}`}
+                  aria-pressed={Boolean(activeGroup && g.lang === activeGroup.lang)}
+                  onClick={() => setSelLang(g.lang)}
+                >
+                  <span className="const-lang-dot" style={{ background: langColor(g.lang) }} />
+                  {g.lang === '-' ? 'No language' : g.lang}
+                  <span className="repo-lang-count">{g.items.length}</span>
+                </button>
               ))}
             </div>
+          )}
+          {activeGroup && activeGroup.items.map((r) => (
+            <a key={r.id} className="repo-row" href={r.url} target="_blank" rel="noopener noreferrer">
+              <span className="repo-row-main">
+                <span className="repo-row-name">{r.name}</span>
+                <span className="repo-row-desc">{r.desc}</span>
+              </span>
+              <span className="repo-row-meta">
+                {r.stars > 0 && <span>★ {r.stars}</span>}
+                <span>{r.pushed ? r.pushed.slice(0, 10) : ''}</span>
+              </span>
+            </a>
           ))}
         </div>
 
@@ -157,7 +167,13 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
           </div>
           <div className="const-langbars">
             {groups.slice(0, 5).map((g) => (
-              <div key={g.lang} className="const-langbar">
+              <button
+                key={g.lang}
+                type="button"
+                className={`const-langbar${activeGroup && g.lang === activeGroup.lang ? ' is-active' : ''}`}
+                aria-pressed={Boolean(activeGroup && g.lang === activeGroup.lang)}
+                onClick={() => setSelLang(g.lang)}
+              >
                 <span className="const-lang-dot" style={{ background: langColor(g.lang) }} />
                 <span className="const-lang-name">{g.lang === '-' ? 'None' : g.lang}</span>
                 <span className="const-lang-track">
@@ -167,7 +183,7 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
                   />
                 </span>
                 <span className="const-lang-count">{g.items.length}</span>
-              </div>
+              </button>
             ))}
           </div>
           <span className="const-readout-desc">
