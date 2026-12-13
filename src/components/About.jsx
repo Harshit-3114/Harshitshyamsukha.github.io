@@ -39,9 +39,9 @@ export function About({ onNavigate, onGitHubClick, ambience }) {
               <img src="/profile.png" alt="Harshit Shyamsukha" width="512" height="512" loading="eager" decoding="async" />
             </picture>
           </div>
-          <CircularText text="OPEN TO SDE INTERNSHIPS • 2027 • OPEN TO SDE INTERNSHIPS • 2027 • " size={104} duration={18}>
+          <CircularText text="OPEN TO SDE INTERNSHIPS • 2027 • OPEN TO SDE INTERNSHIPS • 2027 • " size={104} duration={24}>
             <a href="#contact" className="circular-badge-center" aria-label="Go to contact">
-              <span className="circular-badge-chip"><Icon name="arrowUp" size={15} /></span>
+              <span className="circular-badge-chip"><Icon name="arrowUpRight" size={15} /></span>
             </a>
           </CircularText>
         </div>

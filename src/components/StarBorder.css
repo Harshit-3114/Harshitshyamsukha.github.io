@@ -35,7 +35,14 @@
   z-index: -1;
   width: calc(100% + 96px);
   height: calc(100% + 96px);
+  max-width: none;
   pointer-events: none;
+}
+
+/* the orbiting light bleeds 48px past the button: never clip it
+   (the host .btn class sets overflow hidden) */
+.star-border.star-border {
+  overflow: visible;
 }
 
 button.star-border,

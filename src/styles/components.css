@@ -789,12 +789,18 @@
 }
 .process-content {
   width: 100%;
+  padding: clamp(28px, 4vw, 44px);
 }
 .process-cols {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: var(--sp-10);
+  gap: var(--sp-12);
   align-items: start;
+}
+.process-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 @media (max-width: 1024px) {
   .process-cols { grid-template-columns: 1fr; }
@@ -2115,10 +2121,14 @@
 /* CircularText badge overlapping the portrait */
 .circular-badge {
   position: absolute;
-  right: -30px;
-  bottom: -26px;
+  right: -34px;
+  bottom: -30px;
   z-index: 3;
   pointer-events: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c-surface) 90%, transparent);
+  border: 1px solid var(--c-line-2);
+  box-shadow: var(--sh-1);
 }
 .circular-badge svg {
   width: 100%;
@@ -2145,16 +2155,15 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--c-surface);
-  border: 1px solid var(--c-line-2);
-  color: var(--c-ink);
+  background: var(--c-ink);
+  color: var(--c-canvas);
   box-shadow: var(--sh-1);
   transition: transform var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
 }
 .circular-badge-center:hover .circular-badge-chip {
   transform: translateY(-2px);
-  background: var(--c-ink);
-  color: var(--c-canvas);
+  background: var(--c-brass);
+  color: var(--c-on-brass);
 }
 .about-avatar-wrap:hover .circular-badge svg { animation-play-state: paused; }
 @keyframes circ-spin { to { transform: rotate(360deg); } }
