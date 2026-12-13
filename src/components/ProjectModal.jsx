@@ -176,7 +176,7 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
             {project.company && (
               <span className="modal-company">
                 {project.company}
-                {project.product && <em> · {project.product}</em>}
+                {project.product && <span> · {project.product}</span>}
               </span>
             )}
             <span className="modal-date">{project.date}</span>

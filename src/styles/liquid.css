@@ -133,6 +133,44 @@
 .layout::before { opacity: 0.42; }
 
 /* ------------------------------------------------------------
+   WEATHER SKY: a saturated aurora wash behind the weather canvas,
+   its palette keyed to the live forecast (html[data-weather] is
+   set by the ambience engine). Concept adapted from React Bits
+   SoftAurora, implemented as layered gradients (no WebGL) with
+   registered color properties so palettes morph smoothly when
+   the weather changes (typing "thor" in the console included).
+   ------------------------------------------------------------ */
+@property --wx-a { syntax: '<color>'; inherits: true; initial-value: #ff9e3d; }
+@property --wx-b { syntax: '<color>'; inherits: true; initial-value: #ff6b4a; }
+@property --wx-c { syntax: '<color>'; inherits: true; initial-value: #ffd166; }
+.wx-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.95;
+  transition: --wx-a 1.4s ease, --wx-b 1.4s ease, --wx-c 1.4s ease;
+  background:
+    radial-gradient(62% 48% at 16% 4%, color-mix(in srgb, var(--wx-a) 62%, transparent), transparent 72%),
+    radial-gradient(52% 42% at 84% 20%, color-mix(in srgb, var(--wx-b) 56%, transparent), transparent 72%),
+    radial-gradient(75% 58% at 50% 108%, color-mix(in srgb, var(--wx-c) 66%, transparent), transparent 74%);
+}
+html[data-weather="clear"] { --wx-a: #ff9e3d; --wx-b: #ff6b4a; --wx-c: #ffd166; }
+html[data-weather="clear"][data-ambience-time="night"] { --wx-a: #31456e; --wx-b: #1f2a4d; --wx-c: #5b7ab0; }
+html[data-weather="cloud"] { --wx-a: #5b7a99; --wx-b: #42597a; --wx-c: #8fa8bf; }
+html[data-weather="fog"] { --wx-a: #8296a8; --wx-b: #66788c; --wx-c: #b8c6d4; }
+html[data-weather="drizzle"] { --wx-a: #4f9a94; --wx-b: #35707e; --wx-c: #9fd3c7; }
+html[data-weather="rain"] { --wx-a: #2f6fb4; --wx-b: #274b73; --wx-c: #7fb2dd; }
+html[data-weather="storm"] { --wx-a: #6a4fa3; --wx-b: #2e2a4a; --wx-c: #9a86d8; }
+html[data-weather="snow"] { --wx-a: #5b9bd5; --wx-b: #8fc3ec; --wx-c: #cfe8fa; }
+html[data-weather="wind"] { --wx-a: #5da85f; --wx-b: #3d7a52; --wx-c: #a8d89a; }
+.void-theme .wx-sky {
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
+
+/* ------------------------------------------------------------
    SPACE AND HIERARCHY
    ------------------------------------------------------------ */
 .main {

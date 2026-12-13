@@ -45,7 +45,7 @@ export default function ProjectCard({ pin, index, onOpen, onMouseMove, onMouseLe
             {pin.company && (
               <span className="pin-org">
                 {pin.company}
-                {pin.product && <em> · {pin.product}</em>}
+                {pin.product && <span> · {pin.product}</span>}
               </span>
             )}
             <p className="pin-desc">{pin.desc}</p>

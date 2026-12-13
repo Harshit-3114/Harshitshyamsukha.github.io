@@ -5,6 +5,7 @@ import Icon from './components/Icon.jsx';
 import ProjectModal from './components/ProjectModal.jsx';
 import TabContent from './tabs/TabContent.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
+import ClickSpark from './components/ClickSpark.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
 import StatusBar from './components/StatusBar.jsx';
 import WeatherField from './components/WeatherField.jsx';
@@ -801,9 +802,11 @@ export default function App() {
   return (
     <>
       <PrintCV />
+      <ClickSpark sparkColor={['#16130f', '#b08947', '#ff8a5c']} sparkCount={10} sparkRadius={26} sparkSize={12} duration={450}>
       <div className={`layout${konamiTriggered ? ' konami-' + konamiPhase : ''}${voidThemeActive ? ' void-theme' : ''}${rainbowMode ? ' rainbow-mode' : ''}${voidModePlus ? ' void-plus' : ''}`}>
         <div ref={topSentinelRef} aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, width: 1, height: 1, pointerEvents: 'none' }} />
         <div className="morph-canvas" />
+        <div className="wx-sky" aria-hidden="true" />
         <div className="liquid-atmosphere" aria-hidden="true">
           <span className="lg-orb lg-orb-a" />
           <span className="lg-orb lg-orb-b" />
@@ -1001,6 +1004,7 @@ export default function App() {
           />
         )}
       </div>
+      </ClickSpark>
 
       {focusMode && (
         <div className="focus-ribbon">

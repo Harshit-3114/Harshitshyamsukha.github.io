@@ -273,7 +273,7 @@ svg {
   text-wrap: balance;
 }
 .display-xl em {
-  font-style: italic;
+  font-style: normal;
   font-variation-settings: "SOFT" 0, "WONK" 1;
   font-optical-sizing: auto;
   color: var(--c-magenta);

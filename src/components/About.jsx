@@ -236,6 +236,10 @@ const ABOUT_CARDS = [
   },
 ];
 
+/* Spotlight highlight adapted from React Bits SpotlightCard: the
+   card's existing specular ::after layer already renders a radial
+   at var(--glass-x/y); feeding it real pointer percentages gives
+   the same mouse-tracking glow without extra layers or state. */
 export function AboutCards({ onNavigate, onGitHubClick }) {
   return (
     <div className="about-cards">
@@ -244,6 +248,11 @@ export function AboutCards({ onNavigate, onGitHubClick }) {
           key={c.title}
           className={`about-card tone-${c.tone}${c.title === 'Projects' ? ' is-projects' : ''}${c.title === 'Interests' ? ' is-interests' : ''}`}
           onClick={() => onNavigate(c.onClick)}
+          onPointerMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty('--glass-x', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+            e.currentTarget.style.setProperty('--glass-y', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+          }}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate(c.onClick); } }}

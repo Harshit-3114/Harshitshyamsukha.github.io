@@ -21,10 +21,10 @@
      The weather has to be visible on BOTH papers. A light blue rain
      streak disappears on cream; a dark one disappears in the Void.
      So the weather draws itself from these, which the theme flips. */
-  --weather-rgb: 74, 96, 120;
-  --weather-fog-rgb: 152, 164, 176;
-  --weather-cloud-rgb: 92, 100, 114;
-  --weather-sun-rgb: 255, 224, 160;
+  --weather-rgb: 56, 116, 178;
+  --weather-fog-rgb: 138, 156, 176;
+  --weather-cloud-rgb: 68, 94, 130;
+  --weather-sun-rgb: 255, 183, 71;
 
   /* ---- SURFACES (paper) ---- */
   --c-canvas: var(--amb-paper);
