@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
+import { cleanDashes } from '../lib/text.js';
 
 /**
  * THE REPOSITORY CONSTELLATION
@@ -80,7 +81,7 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
             return {
               id: r.id,
               name: r.name,
-              desc: r.description || 'No description yet: the code is the description.',
+              desc: cleanDashes(r.description || 'No description yet: the code is the description.'),
               lang: r.language || '-',
               stars: r.stargazers_count || 0,
               url: r.html_url,

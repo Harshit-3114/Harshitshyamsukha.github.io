@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
+import { cleanDashes } from '../lib/text.js';
 
 /**
  * THE COMMIT HISTORY
@@ -27,7 +28,7 @@ export default function CommitLog({ repo = 'Harshit-3114/Harshitshyamsukha.githu
         if (Array.isArray(json)) {
           setCommits(json.map((c) => ({
             sha: c.sha.slice(0, 7),
-            message: String(c.commit?.message || '').split('\n')[0],
+            message: cleanDashes(String(c.commit?.message || '').split('\n')[0]),
             date: c.commit?.author?.date || '',
             url: c.html_url,
             author: c.commit?.author?.name || '',
