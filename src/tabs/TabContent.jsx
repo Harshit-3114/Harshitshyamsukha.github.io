@@ -190,20 +190,12 @@ export default function TabContent({
                 );
               })()}
               <div className="process-cols">
-                <div className="process-block">
-                  <h4 className="process-block-title">Thinking Process</h4>
-                  <p className="process-text">
-                    <WordReveal text={process[selectedProcessProject].thinking} />
-                  </p>
-                </div>
-                <div className="process-side">
+                <div className="process-main">
                   <div className="process-block">
-                    <h4 className="process-block-title">Errors Encountered</h4>
-                    <ul className="process-list">
-                      {process[selectedProcessProject].errors.map((e, i) => (
-                        <li key={i} className="process-list-item">{e}</li>
-                      ))}
-                    </ul>
+                    <h4 className="process-block-title">Thinking Process</h4>
+                    <p className="process-text">
+                      <WordReveal text={process[selectedProcessProject].thinking} />
+                    </p>
                   </div>
                   <div className="process-block">
                     <h4 className="process-block-title">Skills Learned</h4>
@@ -213,6 +205,14 @@ export default function TabContent({
                       ))}
                     </div>
                   </div>
+                </div>
+                <div className="process-block">
+                  <h4 className="process-block-title">Errors Encountered</h4>
+                  <ul className="process-list">
+                    {process[selectedProcessProject].errors.map((e, i) => (
+                      <li key={i} className="process-list-item">{e}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>

@@ -31,6 +31,12 @@
       "subject": "drive-each-project-in-the-process-tab-sh"
     },
     {
+      "id": "flow:drive-escape-closes-the-dossier",
+      "statement": "Escape closes the dossier",
+      "status": "proposed",
+      "subject": "drive-escape-closes-the-dossier"
+    },
+    {
       "id": "flow:drive-pressing-shift-t-opens-the-transformer-panel-so",
       "statement": "Pressing Shift+T opens the transformer panel so a visitor can restyle t…",
       "status": "proposed",
@@ -75,6 +81,24 @@
     {
       "id": "inline:choosing-trustfed-in-the-process-tab-swaps-the-p-b3cd1ff5",
       "statement": "Choosing TrustFed in the Process tab swaps the panel to TrustFed's own…",
+      "status": "proved",
+      "subject": "unsorted"
+    },
+    {
+      "id": "inline:clicking-a-project-card-opens-its-dossier-d50fc129",
+      "statement": "clicking a project card opens its dossier",
+      "status": "proved",
+      "subject": "unsorted"
+    },
+    {
+      "id": "inline:console-help-lists-the-weather-phrases-including-9b07828b",
+      "statement": "console help lists the weather phrases including thor",
+      "status": "proposed",
+      "subject": "unsorted"
+    },
+    {
+      "id": "inline:ctrl-k-opens-the-command-palette-6423c0e1",
+      "statement": "Ctrl+K opens the command palette",
       "status": "proved",
       "subject": "unsorted"
     },
@@ -133,6 +157,18 @@
       "subject": "unsorted"
     },
     {
+      "id": "inline:escape-closes-the-dossier-03ae8f97",
+      "statement": "Escape closes the dossier",
+      "status": "proved",
+      "subject": "unsorted"
+    },
+    {
+      "id": "inline:next-button-moves-to-the-following-project-with-784f169c",
+      "statement": "next button moves to the following project with a crossfade",
+      "status": "proposed",
+      "subject": "unsorted"
+    },
+    {
       "id": "inline:opening-a-project-card-shows-its-full-detail-inc-7d2f6715",
       "statement": "Opening a project card shows its full detail, including the related-fil…",
       "status": "proposed",
@@ -183,6 +219,12 @@
     {
       "id": "inline:opening-the-trustfed-card-shows-the-project-deta-749e1fcb",
       "statement": "Opening the TrustFed card shows the project detail modal with its descr…",
+      "status": "proposed",
+      "subject": "unsorted"
+    },
+    {
+      "id": "inline:palette-search-matches-by-product-name-not-just-e077770a",
+      "statement": "palette search matches by product name, not just title",
       "status": "proposed",
       "subject": "unsorted"
     },
@@ -249,6 +291,12 @@
     {
       "id": "inline:the-shell-command-transform-dense-applies-the-sa-fad7ba3f",
       "statement": "The shell command 'transform dense' applies the same transform as the p…",
+      "status": "proved",
+      "subject": "unsorted"
+    },
+    {
+      "id": "inline:work-tab-reflects-in-the-url-hash-so-views-are-s-1da087ff",
+      "statement": "Work tab reflects in the URL hash so views are shareable and back-butto…",
       "status": "proved",
       "subject": "unsorted"
     }

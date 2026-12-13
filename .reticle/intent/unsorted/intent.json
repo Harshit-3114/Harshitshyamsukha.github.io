@@ -119,6 +119,57 @@
       },
       "updatedAt": 1794633069915
     },
+    "inline:clicking-a-project-card-opens-its-dossier-d50fc129": {
+      "binding": {
+        "contains": "View on GitHub",
+        "kind": "text"
+      },
+      "declaredAt": 1797070551468,
+      "id": "inline:clicking-a-project-card-opens-its-dossier-d50fc129",
+      "provenBy": {
+        "at": 1797070620418,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1797070620418"
+      },
+      "state": "proved",
+      "statement": "clicking a project card opens its dossier",
+      "status": "proved",
+      "subject": "unsorted",
+      "updatedAt": 1797070620436
+    },
+    "inline:console-help-lists-the-weather-phrases-including-9b07828b": {
+      "binding": {
+        "contains": "thor",
+        "kind": "text"
+      },
+      "declaredAt": 1797070622965,
+      "id": "inline:console-help-lists-the-weather-phrases-including-9b07828b",
+      "state": "bound",
+      "statement": "console help lists the weather phrases including thor",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1797070623084
+    },
+    "inline:ctrl-k-opens-the-command-palette-6423c0e1": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "text": "Void"
+        }
+      },
+      "declaredAt": 1797070570583,
+      "id": "inline:ctrl-k-opens-the-command-palette-6423c0e1",
+      "provenBy": {
+        "at": 1797070570759,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1797070570759"
+      },
+      "state": "proved",
+      "statement": "Ctrl+K opens the command palette",
+      "status": "proved",
+      "subject": "unsorted",
+      "updatedAt": 1797070570780
+    },
     "inline:each-project-in-the-process-tab-has-its-own-engi-4e59b3db": {
       "binding": {
         "kind": "allOf",
@@ -384,6 +435,40 @@
       "status": "proposed",
       "subject": "unsorted",
       "updatedAt": 1794633009082
+    },
+    "inline:escape-closes-the-dossier-03ae8f97": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "text": "View on GitHub"
+        }
+      },
+      "declaredAt": 1797070569951,
+      "id": "inline:escape-closes-the-dossier-03ae8f97",
+      "provenBy": {
+        "at": 1797070621538,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1797070621538"
+      },
+      "state": "proved",
+      "statement": "Escape closes the dossier",
+      "status": "proved",
+      "subject": "unsorted",
+      "updatedAt": 1797070621567
+    },
+    "inline:next-button-moves-to-the-following-project-with-784f169c": {
+      "binding": {
+        "contains": "Trizen",
+        "kind": "text"
+      },
+      "declaredAt": 1797070560724,
+      "id": "inline:next-button-moves-to-the-following-project-with-784f169c",
+      "state": "bound",
+      "statement": "next button moves to the following project with a crossfade",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1797070560840
     },
     "inline:opening-a-project-card-shows-its-full-detail-inc-7d2f6715": {
       "binding": {
@@ -709,6 +794,19 @@
       "status": "proposed",
       "subject": "unsorted",
       "updatedAt": 1794632316240
+    },
+    "inline:palette-search-matches-by-product-name-not-just-e077770a": {
+      "binding": {
+        "contains": "Web Developer Intern",
+        "kind": "text"
+      },
+      "declaredAt": 1797070621707,
+      "id": "inline:palette-search-matches-by-product-name-not-just-e077770a",
+      "state": "bound",
+      "statement": "palette search matches by product name, not just title",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1797070621761
     },
     "inline:pressing-shift-t-opens-the-transformer-panel-so-22901fc3": {
       "binding": {
@@ -1054,6 +1152,24 @@
         ]
       },
       "updatedAt": 1794461723145
+    },
+    "inline:work-tab-reflects-in-the-url-hash-so-views-are-s-1da087ff": {
+      "binding": {
+        "contains": "#all",
+        "kind": "route"
+      },
+      "declaredAt": 1797070551199,
+      "id": "inline:work-tab-reflects-in-the-url-hash-so-views-are-s-1da087ff",
+      "provenBy": {
+        "at": 1797070620084,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1797070620084"
+      },
+      "state": "proved",
+      "statement": "Work tab reflects in the URL hash so views are shareable and back-button safe",
+      "status": "proved",
+      "subject": "unsorted",
+      "updatedAt": 1797070620105
     }
   },
   "subject": "unsorted",
