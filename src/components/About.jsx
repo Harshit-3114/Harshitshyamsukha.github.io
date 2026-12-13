@@ -4,6 +4,9 @@ import Portrait from './Portrait.jsx';
 import NowStrip from './NowStrip.jsx';
 import { useReveal } from '../hooks/useReveal.js';
 import { PROFILE } from '../data/portfolio.js';
+import Magnet from './Magnet.jsx';
+import StarBorder from './StarBorder.jsx';
+import CircularText from './CircularText.jsx';
 
 /* ============================================================
    ABOUT: Editorial Split
@@ -36,6 +39,11 @@ export function About({ onNavigate, onGitHubClick, ambience }) {
               <img src="/profile.png" alt="Harshit Shyamsukha" width="512" height="512" loading="eager" decoding="async" />
             </picture>
           </div>
+          <CircularText text="OPEN TO SDE INTERNSHIPS • 2027 • OPEN TO SDE INTERNSHIPS • 2027 • " size={104} duration={18}>
+            <a href="#contact" className="circular-badge-center" aria-label="Go to contact">
+              <span className="circular-badge-chip"><Icon name="arrowUp" size={15} /></span>
+            </a>
+          </CircularText>
         </div>
         <h1 className="about-name">
           Harshit<br />
@@ -57,14 +65,34 @@ export function About({ onNavigate, onGitHubClick, ambience }) {
           <span>DevOps / Cloud</span>
         </div>
         <div className="about-actions">
-          <button className="btn" onClick={() => onNavigate('all')}>
-            <span className="btn-label">View selected work</span>
-            <span className="btn-icon"><Icon name="arrowUpRight" size={14} /></span>
-          </button>
-          <a className="btn btn-ghost" href={PROFILE.resume} download onClick={() => window.plausible?.('Download Resume')}>
-            <span className="btn-label">Download résumé</span>
-            <span className="btn-icon"><Icon name="download" size={14} /></span>
-          </a>
+          <Magnet padding={60} magnetStrength={2.5} maxOffset={6}>
+            <StarBorder
+              as="button"
+              type="button"
+              className="btn"
+              onClick={() => onNavigate('all')}
+              backgroundColor="#16130f"
+              textColor="#fdfbf6"
+              borderColor="rgba(253,251,246,0.22)"
+              color="#b08947"
+              trailColor="#ff8a5c"
+              radius={999}
+              thickness={1.5}
+              glow={0.7}
+              duration={5}
+              sparkle={false}
+              hover="lap"
+            >
+              <span className="btn-label">View selected work</span>
+              <span className="btn-icon"><Icon name="arrowUpRight" size={14} /></span>
+            </StarBorder>
+          </Magnet>
+          <Magnet padding={60} magnetStrength={2.5} maxOffset={6}>
+            <a className="btn btn-ghost" href={PROFILE.resume} download onClick={() => window.plausible?.('Download Resume')}>
+              <span className="btn-label">Download résumé</span>
+              <span className="btn-icon"><Icon name="download" size={14} /></span>
+            </a>
+          </Magnet>
         </div>
         <div className="about-social">
           <SocialLink href={PROFILE.github} label="GitHub" onClick={onGitHubClick}>
@@ -83,7 +111,7 @@ export function About({ onNavigate, onGitHubClick, ambience }) {
 
       <div className="about-hero-right">
         <div className="about-panel about-panel-dark">
-          <span className="eyebrow">At a glance</span>
+          <span className="eyebrow shiny-text">At a glance</span>
           <dl className="fact-list">
             <div className="fact-row">
               <dt>Education</dt>

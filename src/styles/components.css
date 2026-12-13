@@ -2061,3 +2061,272 @@
     color: var(--c-canvas);
   }
 }
+
+/* ============================================================
+   REACT BITS ADAPTATIONS
+   SoftAurora/SpotlightCard/ClickSpark are adapted in their own
+   files; the rest live here. All respect reduced motion via the
+   global reduced-motion block (durations collapse) and explicit
+   animation guards where keyframes would otherwise loop.
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* BlurText: per-word blur-to-sharp entrance */
+.blur-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(var(--blur-word-blur, 8px));
+  transform: translateY(0.35em);
+  transition-property: opacity, filter, transform;
+  transition-timing-function: var(--ease-out);
+  will-change: opacity, filter, transform;
+}
+.blur-text.is-in .blur-word {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+/* ShinyText: a light band sweeps the text on a loop */
+.shiny-text {
+  background-image: linear-gradient(110deg, var(--shine-from, #d8d4cc) 38%, #ffffff 50%, var(--shine-from, #d8d4cc) 62%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-sweep 3.4s ease-in-out infinite;
+}
+@keyframes shiny-sweep {
+  0% { background-position: 120% 0; }
+  55% { background-position: -120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+/* CircularText badge overlapping the portrait */
+.circular-badge {
+  position: absolute;
+  right: -30px;
+  bottom: -26px;
+  z-index: 3;
+  pointer-events: none;
+}
+.circular-badge svg {
+  width: 100%;
+  height: 100%;
+  animation: circ-spin linear infinite;
+}
+.circular-badge text {
+  font-family: var(--font-mono);
+  font-size: 8.2px;
+  letter-spacing: 0.14em;
+  fill: var(--c-ink-2);
+  text-transform: uppercase;
+}
+.circular-badge-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+.circular-badge-chip {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-2);
+  color: var(--c-ink);
+  box-shadow: var(--sh-1);
+  transition: transform var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.circular-badge-center:hover .circular-badge-chip {
+  transform: translateY(-2px);
+  background: var(--c-ink);
+  color: var(--c-canvas);
+}
+.about-avatar-wrap:hover .circular-badge svg { animation-play-state: paused; }
+@keyframes circ-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .circular-badge svg { animation: none; }
+  .shiny-text { animation: none; }
+}
+
+/* LogoLoop: tech marquee strip */
+.tech-marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--c-line);
+  padding-block: var(--sp-3);
+  margin-block: var(--sp-10);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee-scroll 32s linear infinite;
+}
+.tech-marquee:hover .tech-marquee-track { animation-play-state: paused; }
+.tech-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-5);
+  padding-inline: var(--sp-5);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+  white-space: nowrap;
+}
+.tech-marquee-dot {
+  color: var(--c-brass);
+  font-size: 8px;
+}
+@keyframes tech-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee { overflow-x: auto; }
+  .tech-marquee-track { animation: none; }
+}
+
+/* BorderGlow adapted onto .process-content: conic edge light that
+   follows the pointer angle, brass-tinted to the discipline. */
+.process-content {
+  --edge-proximity: 0;
+  --cursor-angle: 45deg;
+  --edge-sensitivity: 30;
+  --color-sensitivity: calc(var(--edge-sensitivity) + 20);
+  --glow-padding: 40px;
+  --cone-spread: 25;
+  --fill-opacity: 0.5;
+  --card-bg: transparent;
+  --glow-color: hsl(40 65% 55% / 100%);
+  --glow-color-60: hsl(40 65% 55% / 60%);
+  --glow-color-50: hsl(40 65% 55% / 50%);
+  --glow-color-40: hsl(40 65% 55% / 40%);
+  --glow-color-30: hsl(40 65% 55% / 30%);
+  --glow-color-20: hsl(40 65% 55% / 20%);
+  --glow-color-10: hsl(40 65% 55% / 10%);
+  --gradient-one: radial-gradient(at 80% 55%, hsl(38 72% 62%) 0px, transparent 50%);
+  --gradient-two: radial-gradient(at 69% 34%, hsl(32 78% 58%) 0px, transparent 50%);
+  --gradient-three: radial-gradient(at 8% 6%, hsl(45 85% 70%) 0px, transparent 50%);
+  --gradient-four: radial-gradient(at 41% 38%, hsl(36 70% 60%) 0px, transparent 50%);
+  --gradient-five: radial-gradient(at 86% 85%, hsl(42 75% 64%) 0px, transparent 50%);
+  --gradient-six: radial-gradient(at 82% 18%, hsl(30 80% 66%) 0px, transparent 50%);
+  --gradient-seven: radial-gradient(at 51% 4%, hsl(44 88% 72%) 0px, transparent 50%);
+  --gradient-base: linear-gradient(hsl(40 65% 55%) 0 100%);
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--r-core);
+}
+.process-content::before,
+.process-content::after,
+.process-content > .edge-light {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity 0.25s ease-out;
+  z-index: -1;
+}
+.process-content:not(:hover)::before,
+.process-content:not(:hover)::after,
+.process-content:not(:hover) > .edge-light {
+  opacity: 0;
+  transition: opacity 0.75s ease-in-out;
+}
+.process-content::before {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card-bg) 0 100%) padding-box,
+    linear-gradient(rgb(255 255 255 / 0%) 0% 100%) border-box,
+    var(--gradient-one) border-box,
+    var(--gradient-two) border-box,
+    var(--gradient-three) border-box,
+    var(--gradient-four) border-box,
+    var(--gradient-five) border-box,
+    var(--gradient-six) border-box,
+    var(--gradient-seven) border-box,
+    var(--gradient-base) border-box;
+  opacity: calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+  mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    black calc(var(--cone-spread) * 1%),
+    transparent calc((var(--cone-spread) + 15) * 1%),
+    transparent calc((100 - var(--cone-spread) - 15) * 1%),
+    black calc((100 - var(--cone-spread)) * 1%)
+  );
+  -webkit-mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    black calc(var(--cone-spread) * 1%),
+    transparent calc((var(--cone-spread) + 15) * 1%),
+    transparent calc((100 - var(--cone-spread) - 15) * 1%),
+    black calc((100 - var(--cone-spread)) * 1%)
+  );
+}
+.process-content::after {
+  border: 1px solid transparent;
+  background:
+    var(--gradient-one) padding-box,
+    var(--gradient-two) padding-box,
+    var(--gradient-three) padding-box,
+    var(--gradient-four) padding-box,
+    var(--gradient-five) padding-box,
+    var(--gradient-six) padding-box,
+    var(--gradient-seven) padding-box,
+    var(--gradient-base) padding-box;
+  mask-image:
+    linear-gradient(to bottom, black, black),
+    radial-gradient(ellipse at 50% 50%, black 40%, transparent 65%),
+    conic-gradient(from var(--cursor-angle) at center, transparent 5%, black 15%, black 85%, transparent 95%);
+  -webkit-mask-image:
+    linear-gradient(to bottom, black, black),
+    radial-gradient(ellipse at 50% 50%, black 40%, transparent 65%),
+    conic-gradient(from var(--cursor-angle) at center, transparent 5%, black 15%, black 85%, transparent 95%);
+  mask-composite: subtract, add;
+  -webkit-mask-composite: source-out, source-over;
+  opacity: calc(var(--fill-opacity) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+  mix-blend-mode: soft-light;
+}
+.process-content > .edge-light {
+  inset: calc(var(--glow-padding) * -1);
+  pointer-events: none;
+  z-index: 1;
+  mask-image: conic-gradient(from var(--cursor-angle) at center, black 2.5%, transparent 10%, transparent 90%, black 97.5%);
+  -webkit-mask-image: conic-gradient(from var(--cursor-angle) at center, black 2.5%, transparent 10%, transparent 90%, black 97.5%);
+  opacity: calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)));
+  mix-blend-mode: plus-lighter;
+}
+.process-content > .edge-light::before {
+  content: "";
+  position: absolute;
+  inset: var(--glow-padding);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--glow-color),
+    inset 0 0 1px 0 var(--glow-color-60),
+    inset 0 0 3px 0 var(--glow-color-50),
+    inset 0 0 6px 0 var(--glow-color-40),
+    inset 0 0 15px 0 var(--glow-color-30),
+    inset 0 0 25px 2px var(--glow-color-20),
+    inset 0 0 50px 2px var(--glow-color-10),
+    0 0 1px 0 var(--glow-color-60),
+    0 0 3px 0 var(--glow-color-50),
+    0 0 6px 0 var(--glow-color-40),
+    0 0 15px 0 var(--glow-color-30),
+    0 0 25px 2px var(--glow-color-20),
+    0 0 50px 2px var(--glow-color-10);
+}

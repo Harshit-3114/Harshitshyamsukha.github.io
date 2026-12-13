@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
+import DecryptedText from './DecryptedText.jsx';
 import VisualBlock from './VisualBlock.jsx';
 import { GitHubStats, GitHubActivityFeed } from './GitHub.jsx';
 import { getPinCategory, ALL_PINS, PIN_TONES, PROFILE } from '../data/portfolio.js';
@@ -170,7 +171,9 @@ export default function ProjectModal({ project, origin, onClose, onNav, onOpenBy
                 <span className={`pin-status ${project.status}`} title={project.status === 'live' ? 'Live / Complete' : 'In Progress'} />
               )}
             </div>
-            <h2 className="modal-title">{project.title}</h2>
+            <h2 className="modal-title">
+              <DecryptedText text={project.title} animateOn="view" speed={34} maxIterations={8} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+" />
+            </h2>
             {project.issuer && <span className="modal-date">{project.issuer}</span>}
             {project.institution && <span className="modal-date">{project.institution}</span>}
             {project.company && (

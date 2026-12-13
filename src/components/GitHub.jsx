@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
+import CountUp from './CountUp.jsx';
 import { PROFILE } from '../data/portfolio.js';
 
 const GH = PROFILE.githubHandle;
@@ -29,7 +30,7 @@ export function GitHubStats({ username }) {
         { label: 'Gists', value: data.public_gists },
       ].map((s) => (
         <div key={s.label} className="gh-stat">
-          <span className="gh-stat-value">{s.value}</span>
+          <span className="gh-stat-value"><CountUp to={s.value || 0} /></span>
           <span className="gh-stat-label">{s.label}</span>
         </div>
       ))}

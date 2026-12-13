@@ -6,6 +6,7 @@ import ProjectModal from './components/ProjectModal.jsx';
 import TabContent from './tabs/TabContent.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import ClickSpark from './components/ClickSpark.jsx';
+import FuzzyText from './components/FuzzyText.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
 import StatusBar from './components/StatusBar.jsx';
 import WeatherField from './components/WeatherField.jsx';
@@ -1047,7 +1048,7 @@ export default function App() {
       )}
       {show404 && (
         <div className="easter-404">
-          <span className="e404-code">404</span>
+          <FuzzyText className="e404-code" fontSize="clamp(84px, 18vw, 170px)" fontWeight={300} letterSpacing={-5} baseIntensity={0.18} hoverIntensity={0.5} fuzzRange={26}>404</FuzzyText>
           <span className="e404-msg">Page Not Found</span>
           <span className="e404-sub">The Konami code broke reality. Rebooting...</span>
         </div>

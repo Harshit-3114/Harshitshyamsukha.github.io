@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import useWorkMotion from '../hooks/useWorkMotion.js';
+import BlurText from '../components/BlurText.jsx';
+import VariableProximity from '../components/VariableProximity.jsx';
+import TechMarquee from '../components/TechMarquee.jsx';
 import Icon from '../components/Icon.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import Constellation from '../components/Constellation.jsx';
@@ -76,11 +79,34 @@ export default function TabContent({
   const bentoRef = useRef(null);
   useWorkMotion(bentoRef, [filterTab, shuffledPins.length]);
 
+  /* BorderGlow (React Bits adaptation): track pointer angle and
+     edge proximity as CSS vars the glow layers consume. */
+  const handleGlowMove = (e) => {
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    const cx = r.width / 2;
+    const cy = r.height / 2;
+    const dx = x - cx;
+    const dy = y - cy;
+    let kx = Infinity;
+    let ky = Infinity;
+    if (dx !== 0) kx = cx / Math.abs(dx);
+    if (dy !== 0) ky = cy / Math.abs(dy);
+    const edge = Math.min(Math.max(1 / Math.min(kx, ky), 0), 1);
+    let ang = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+    if (ang < 0) ang += 360;
+    el.style.setProperty('--edge-proximity', `${(edge * 100).toFixed(3)}`);
+    el.style.setProperty('--cursor-angle', `${ang.toFixed(3)}deg`);
+  };
+
   return (
     <>
       {filterTab === 'about' && (
         <>
           <About onNavigate={onNavigate} onGitHubClick={onGitHubClick} ambience={ambience} />
+          <TechMarquee />
           <AboutCards onNavigate={onNavigate} onGitHubClick={onGitHubClick} />
         </>
       )}
@@ -93,7 +119,7 @@ export default function TabContent({
                 {filterTab === 'all' ? (
                   <>Everything <span className="inline-title-img" aria-hidden="true" /> I have built.</>
                 ) : (
-                  GRID_TITLE[filterTab] || 'All work'
+                  <BlurText text={GRID_TITLE[filterTab] || 'All work'} />
                 )}
               </h1>
             </div>
@@ -128,7 +154,7 @@ export default function TabContent({
       {filterTab === 'process' && (
         <section className="process-section">
           <h1 className="section-title reveal tone-indigo">
-            How the work actually went.
+            <VariableProximity label="How the work actually went." />
           </h1>
           <p className="lede reveal" style={{ marginBottom: 'var(--sp-8)' }}>
             Not the pitch, the decisions, the dead ends, and the bugs that cost a weekend.
@@ -145,7 +171,8 @@ export default function TabContent({
             ))}
           </div>
           {selectedProcessProject && process[selectedProcessProject] ? (
-            <div className="process-content reveal">
+            <div className="process-content reveal" onPointerMove={handleGlowMove}>
+              <span className="edge-light" aria-hidden="true" />
               <h3 className="process-title">
                 {projects.find((p) => p.id === selectedProcessProject)?.title}
               </h3>

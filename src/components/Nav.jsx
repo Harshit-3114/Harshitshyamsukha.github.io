@@ -57,6 +57,38 @@ export default function Nav({
     };
   }, [open, requestClose]);
 
+  /* Dock magnification (adapted from React Bits Dock): tool buttons
+     swell toward the pointer and settle back on leave. */
+  const toolsRef = useRef(null);
+  useEffect(() => {
+    const wrap = toolsRef.current;
+    if (!wrap) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let raf = 0;
+    const onMove = (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        wrap.querySelectorAll('.nav-tool-btn, .egg-header-btn').forEach((b) => {
+          const r = b.getBoundingClientRect();
+          const d = Math.abs(e.clientX - (r.left + r.width / 2));
+          const s = 1 + 0.22 * Math.max(0, 1 - d / 140);
+          b.style.transform = `translateY(-1px) scale(${s.toFixed(3)})`;
+        });
+      });
+    };
+    const onLeave = () => {
+      wrap.querySelectorAll('.nav-tool-btn, .egg-header-btn').forEach((b) => { b.style.transform = ''; });
+    };
+    wrap.addEventListener('pointermove', onMove, { passive: true });
+    wrap.addEventListener('pointerleave', onLeave);
+    return () => {
+      wrap.removeEventListener('pointermove', onMove);
+      wrap.removeEventListener('pointerleave', onLeave);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   // stagger the overlay links in on open; a link only becomes
   // clickable ('live') once its own entrance has finished, so an
   // invisible link can never be tapped mid-stagger
@@ -142,7 +174,7 @@ export default function Nav({
             ))}
           </div>
 
-          <div className="nav-tools">
+          <div className="nav-tools" ref={toolsRef}>
             {onOpenPalette && (
               <button className="nav-tool-btn" onClick={onOpenPalette} title="Command palette" aria-label="Open command palette">
                 <Icon name="search" size={12} />
