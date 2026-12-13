@@ -159,6 +159,11 @@
   flex-direction: column;
   gap: 3px;
   align-items: center;
+  transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+}
+.gh-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-1);
 }
 .gh-stat-value {
   font-family: var(--font-display);
@@ -191,6 +196,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  border: 1px dashed var(--c-line-2);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+  padding: var(--sp-6);
   color: var(--c-ink-3);
   font-family: var(--font-mono);
   font-size: 10px;
@@ -201,6 +210,16 @@
   color: var(--c-brass-2);
   text-transform: none;
   letter-spacing: 0.04em;
+}
+.feed-count {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--c-ink-3);
+  border: 1px solid var(--c-line-2);
+  border-radius: var(--r-pill);
+  padding: 0 5px;
+  vertical-align: 1px;
 }
 
 /* ------------------------------------------------------------

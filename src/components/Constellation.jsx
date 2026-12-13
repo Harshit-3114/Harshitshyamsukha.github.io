@@ -1,14 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import { cleanDashes } from '../lib/text.js';
+import CountUp from './CountUp.jsx';
 
 /**
  * THE REPOSITORY CONSTELLATION
  *
  * The GitHub API returns a list. A list is fine, but it is not a
  * picture of anything. This renders the same list as a field: the
- * account at the centre, every public repository orbiting it, sized by
- * how much work is in it.
+ * account at the centre, every public repository orbiting it, sized
+ * by stars and coloured by primary language (legend in the header).
+ * The readout panel summarises the field until a node is hovered.
  *
  * The layout is deterministic, a phyllotaxis spiral, so the same
  * account always draws the same constellation. It is not a physics
@@ -18,6 +20,28 @@ import { cleanDashes } from '../lib/text.js';
  */
 
 const HANDLE = 'Harshit-3114';
+
+/* GitHub linguist colors for the languages this account actually
+   uses; anything else falls back to a neutral grey. */
+const LANG_COLORS = {
+  Python: '#3572A5',
+  TypeScript: '#3178c6',
+  JavaScript: '#c9a227',
+  'Jupyter Notebook': '#da5b0b',
+  Go: '#00add8',
+  Rust: '#dea584',
+  Java: '#b07219',
+  HTML: '#e34c26',
+  CSS: '#663399',
+  Shell: '#89e051',
+  'C++': '#f34b7d',
+  C: '#6e7b8b',
+  Dart: '#00b4ab',
+  Vue: '#41b883',
+  TeX: '#3d6117',
+  Dockerfile: '#384d54',
+};
+const langColor = (lang) => LANG_COLORS[lang] || '#8a9199';
 
 function layout(nodes, w, h) {
   const cx = w / 2;
@@ -71,13 +95,9 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
           .filter((r) => !r.fork)
           .slice(0, 24)
           .map((r) => {
-            const days = r.pushed_at
-              ? (Date.now() - new Date(r.pushed_at).getTime()) / 86_400_000
-              : 999;
-            /* weight = the work in it (stars) plus how recently it
-               moved (recency), so the field has real structure */
-            const weight = Math.log2((r.stargazers_count || 0) + 2)
-              + Math.max(0, 2.4 - days / 45);
+            /* size encodes stars only, so the legend can say so in
+               one clause; recency lives in the readout ("pushed") */
+            const weight = Math.log2((r.stargazers_count || 0) + 2);
             return {
               id: r.id,
               name: r.name,
@@ -106,6 +126,23 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
       return mv ? { ...n, x: mv.x, y: mv.y } : n;
     });
   }, [repos, moved]);
+
+  const { topLangs, otherCount, totalStars, maxLangCount } = useMemo(() => {
+    const counts = new Map();
+    let stars = 0;
+    nodes.forEach((n) => {
+      stars += n.stars || 0;
+      counts.set(n.lang, (counts.get(n.lang) || 0) + 1);
+    });
+    const sorted = [...counts.entries()].filter(([lang]) => lang !== '-').sort((a, b) => b[1] - a[1]);
+    const top = sorted.slice(0, 5);
+    return {
+      topLangs: top,
+      otherCount: sorted.slice(5).reduce((acc, [, c]) => acc + c, 0) + (counts.get('-') || 0),
+      totalStars: stars,
+      maxLangCount: top.length ? top[0][1] : 1,
+    };
+  }, [nodes]);
 
   const cx = W / 2;
   const cy = H / 2;
@@ -153,8 +190,24 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
                 ? 'plotting the field…'
                 : failed
                   ? 'the API is out of reach: try again later'
-                  : `${nodes.length} public repositories, plotted by weight`}
+                  : `${nodes.length} public repositories, sized by stars, coloured by language`}
             </p>
+            {!loading && !failed && nodes.length > 0 && (
+              <div className="const-legend" aria-hidden="true">
+                {topLangs.map(([lang, count]) => (
+                  <span key={lang} className="const-legend-item">
+                    <span className="const-lang-dot" style={{ background: langColor(lang) }} />
+                    {lang} <span className="const-legend-count">{count}</span>
+                  </span>
+                ))}
+                {otherCount > 0 && (
+                  <span className="const-legend-item">
+                    <span className="const-lang-dot" style={{ background: langColor('-') }} />
+                    Other <span className="const-legend-count">{otherCount}</span>
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         </div>
         {degraded && (
@@ -196,6 +249,7 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
             <g
               key={n.id}
               className={`const-node${active?.id === n.id ? ' is-active' : ''}${dragging === n.id ? ' is-dragging' : ''}`}
+              style={{ '--dot': langColor(n.lang) }}
               transform={`translate(${n.x} ${n.y})`}
               onPointerEnter={() => setActive(n)}
               onPointerDown={(e) => onPointerDown(e, n)}
@@ -215,7 +269,7 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
           <g className="const-hub" transform={`translate(${cx} ${cy})`}>
             <circle className="const-hub-ring" r="17" />
             <circle className="const-hub-dot" r="9" />
-            <text className="const-hub-label" y="32">Harshit-3114</text>
+            <text className="const-hub-label" y="-26">Harshit-3114</text>
           </g>
         </svg>
 
@@ -225,7 +279,10 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
               <span className="const-readout-name">{active.name}</span>
               <span className="const-readout-desc">{active.desc}</span>
               <div className="const-readout-meta">
-                <span className="const-chip">{active.lang}</span>
+                <span className="const-chip">
+                  <span className="const-lang-dot" style={{ background: langColor(active.lang) }} />
+                  {active.lang}
+                </span>
                 <span className="const-chip">★ {active.stars}</span>
                 {active.pushed && (
                   <span className="const-chip">pushed {active.pushed.slice(0, 10)}</span>
@@ -242,10 +299,34 @@ export default function Constellation({ username = HANDLE, ghStatus = { indicato
             </>
           ) : (
             <>
-              <span className="const-readout-name const-idle">Hover a node</span>
+              <span className="const-readout-name">The field at a glance</span>
+              <div className="const-sum-stats">
+                <div className="const-sum-stat">
+                  <CountUp to={nodes.length} className="const-sum-num" />
+                  <span className="const-sum-label">repositories</span>
+                </div>
+                <div className="const-sum-stat">
+                  <CountUp to={totalStars} className="const-sum-num" />
+                  <span className="const-sum-label">stars received</span>
+                </div>
+              </div>
+              <div className="const-langbars">
+                {topLangs.map(([lang, count]) => (
+                  <div key={lang} className="const-langbar">
+                    <span className="const-lang-dot" style={{ background: langColor(lang) }} />
+                    <span className="const-lang-name">{lang}</span>
+                    <span className="const-lang-track">
+                      <span
+                        className="const-lang-fill"
+                        style={{ width: `${Math.round((count / maxLangCount) * 100)}%`, background: langColor(lang) }}
+                      />
+                    </span>
+                    <span className="const-lang-count">{count}</span>
+                  </div>
+                ))}
+              </div>
               <span className="const-readout-desc">
-                Each point is a public repository. Size follows the work in it.
-                Drag any point to rearrange the field.
+                Hover or tap a dot for detail. Drag any dot to rearrange the field.
               </span>
             </>
           )}

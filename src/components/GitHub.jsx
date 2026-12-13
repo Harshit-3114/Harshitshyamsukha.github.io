@@ -77,7 +77,10 @@ export function GitHubActivityFeed({ username }) {
     const repo = e.repo.name.replace(`${GH}/`, '');
     const meta = EVENT_META[e.type];
     const suffix = meta ? meta.label : e.type.replace('Event', '');
-    if (e.type === 'PushEvent') return `pushed ${e.payload.commits?.length || 0} commit${(e.payload.commits?.length || 0) === 1 ? '' : 's'} to ${repo}`;
+    if (e.type === 'PushEvent') {
+      const n = e.payload.size ?? e.payload.commits?.length ?? 0;
+      return n > 0 ? `pushed ${n} commit${n === 1 ? '' : 's'} to ${repo}` : `pushed to ${repo}`;
+    }
     if (e.type === 'PullRequestEvent') return `${e.payload.action} PR in ${repo}`;
     if (e.type === 'IssuesEvent') return `${e.payload.action} issue in ${repo}`;
     if (e.type === 'WatchEvent' || e.type === 'StarEvent') return `starred ${repo}`;
@@ -86,15 +89,45 @@ export function GitHubActivityFeed({ username }) {
     return `${suffix} in ${repo}`;
   };
 
+  /* consecutive pushes to the same repo collapse into one row with
+     summed commit counts, instead of twelve identical lines */
+  const rows = [];
+  events.forEach((e) => {
+    const repo = e.repo?.name;
+    const last = rows[rows.length - 1];
+    if (last && last.repo === repo && last.type === e.type && e.type === 'PushEvent') {
+      last.count += 1;
+      last.commits += e.payload?.size ?? e.payload?.commits?.length ?? 0;
+    } else {
+      rows.push({
+        event: e,
+        repo,
+        type: e.type,
+        count: 1,
+        commits: e.payload?.size ?? e.payload?.commits?.length ?? 0,
+      });
+    }
+  });
+
   return (
     <div className="activity-feed">
-      {events.slice(0, 12).map((e, i) => (
-        <a key={e.id || i} href={`https://github.com/${e.repo.name}`} target="_blank" rel="noopener noreferrer" className="feed-item">
-          <span className="feed-icon"><Icon name={EVENT_META[e.type]?.icon || 'activity'} size={13} /></span>
-          <span className="feed-text">{eventText(e)}</span>
-          <span className="feed-time">{formatTime(e.created_at)}</span>
-        </a>
-      ))}
+      {rows.slice(0, 12).map((row, i) => {
+        const e = row.event;
+        const repoShort = (row.repo || '').replace(`${GH}/`, '');
+        const text = row.type === 'PushEvent'
+          ? (row.commits > 0 ? `pushed ${row.commits} commit${row.commits === 1 ? '' : 's'} to ${repoShort}` : `pushed to ${repoShort}`)
+          : eventText(e);
+        return (
+          <a key={e.id || i} href={`https://github.com/${e.repo.name}`} target="_blank" rel="noopener noreferrer" className="feed-item">
+            <span className="feed-icon"><Icon name={EVENT_META[e.type]?.icon || 'activity'} size={13} /></span>
+            <span className="feed-text">
+              {text}
+              {row.count > 1 && <span className="feed-count">×{row.count}</span>}
+            </span>
+            <span className="feed-time">{formatTime(e.created_at)}</span>
+          </a>
+        );
+      })}
     </div>
   );
 }
